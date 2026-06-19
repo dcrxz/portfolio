@@ -1,3 +1,32 @@
+// ────────────────────────────────────────────────────────
+// 🛠️ NEXT SESSION WORKFLOW & RUNTIME BLUEPRINT
+// ────────────────────────────────────────────────────────
+//
+// STEP 1: LOCAL DEVELOPMENT & WATCH LOOP
+//   ▶ Command: npm run dev
+//   ▶ Check:   Open http://localhost:3000
+//   ▶ DevTools: Open F12 -> Network Tab -> Check "Disable Cache"
+//
+// STEP 2: PRE-FLIGHT COMPILATION TEST
+//   ▶ Command: npm run test-prod
+//   ▶ Reason:  Compiles production static assets locally to verify 
+//              centering, solid logo rendering, and font consistency.
+//   ▶ Exit:    Press Ctrl + C to kill the local test server.
+//
+// STEP 3: AUTOMATED DEPLOYMENT & SYNC
+//   ▶ Command: npm run deploy
+//   ▶ Actions: Automatically runs git stash config (--autostash), pulls 
+//              remote changes, runs next build, stages all files (-A), 
+//              commits, and pushes to origin main.
+//
+// STEP 4: PRODUCTION VERIFICATION (THE 3-MINUTE RULE)
+//   ▶ Wait:    Give the cloud server 2-3 minutes to process files.
+//   ▶ URL:     Navigate to https://dcrxz.com
+//   ▶ Action:  Force cache eviction to drop stale asset paths:
+//              - Windows / Linux: Ctrl + F5  or  Ctrl + Shift + R
+//              - Mac:             Cmd + Shift + R
+// ────────────────────────────────────────────────────────
+
 import React from 'react';
 
 export default function Portfolio() {
