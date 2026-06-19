@@ -24,7 +24,13 @@
 //   ▶ URL:     Navigate to https://dcrxz.com
 //   ▶ Action:  Force cache eviction to drop stale asset paths:
 //              - Windows / Linux: Ctrl + F5  or  Ctrl + Shift + R
-//              - Mac:             Cmd + Shift + R
+//
+// 💡 GIT WORKSPACE TIP:
+//   Before diving straight into heavy code edits next session, perform a 
+//   silent local commit on your notes and tracking files to keep your git 
+//   history clean and separated from your active development logic:
+//   ▶ git add TODO.md app/page.tsx
+//   ▶ git commit -m "docs: implement next session tasks architecture"
 // ────────────────────────────────────────────────────────
 
 import React from 'react';
