@@ -52,35 +52,35 @@ export default function EnduranceTelemetry() {
               y1="64"
               x2="192"
               y2="64"
-              stroke="rgba(255,255,255,0.06)"
+              stroke="var(--svg-line)"
               strokeWidth="1"
             />
             {/* Closed-loop course inspired by West Lake -> Long Bien -> Hoan Kiem */}
             <path
               d="M 46 54 C 24 48, 22 22, 48 16 C 70 10, 92 22, 108 18 C 134 12, 168 18, 174 36 C 178 50, 152 60, 124 56 C 98 52, 74 62, 46 54 Z"
-              fill="rgba(107,235,255,0.06)"
-              stroke="#6bebff"
+              fill="var(--svg-node-active-bg)"
+              stroke="var(--svg-primary)"
               strokeWidth="2"
               strokeLinejoin="round"
             />
             {/* Start / Finish Hoan Kiem Marker */}
-            <circle cx="96" cy="55" r="4" fill="#050505" stroke="#6bebff" strokeWidth="2" />
-            <circle cx="96" cy="55" r="1.8" fill="#f9cefb" />
+            <circle cx="96" cy="55" r="4" fill="var(--color-brand-background)" stroke="var(--svg-primary)" strokeWidth="2" />
+            <circle cx="96" cy="55" r="1.8" fill="var(--svg-accent)" />
             <rect
               x="128"
               y="6"
               width="62"
               height="16"
               rx="4"
-              fill="rgba(107,235,255,0.12)"
-              stroke="rgba(107,235,255,0.35)"
+              fill="var(--svg-node-active-bg)"
+              stroke="var(--svg-primary)"
               strokeWidth="0.8"
             />
             <text
               x="159"
               y="17"
               textAnchor="middle"
-              fill="#6bebff"
+              fill="var(--svg-primary)"
               fontSize="8.5"
               fontFamily="monospace"
               fontWeight="700"
@@ -122,7 +122,7 @@ export default function EnduranceTelemetry() {
               y1="26"
               x2="190"
               y2="26"
-              stroke="rgba(249,206,251,0.55)"
+              stroke="var(--svg-accent)"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
@@ -130,7 +130,7 @@ export default function EnduranceTelemetry() {
               x="188"
               y="21"
               textAnchor="end"
-              fill="#f9cefb"
+              fill="var(--svg-accent)"
               fontSize="7.5"
               fontFamily="monospace"
             >
@@ -151,15 +151,15 @@ export default function EnduranceTelemetry() {
                   width="24"
                   height={bar.h}
                   rx="3"
-                  fill="rgba(87,140,214,0.28)"
-                  stroke="rgba(87,140,214,0.65)"
+                  fill="var(--svg-node-active-bg)"
+                  stroke="var(--svg-secondary)"
                   strokeWidth="0.9"
                 />
                 <text
                   x={bar.x + 12}
                   y="73"
                   textAnchor="middle"
-                  fill="rgba(255,255,255,0.45)"
+                  fill="var(--svg-subtext)"
                   fontSize="7.5"
                   fontFamily="monospace"
                 >
@@ -172,7 +172,7 @@ export default function EnduranceTelemetry() {
             <polyline
               points="30,36 72,32 114,26 156,18"
               fill="none"
-              stroke="#6bebff"
+              stroke="var(--svg-primary)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -183,7 +183,7 @@ export default function EnduranceTelemetry() {
               [114, 26],
               [156, 18],
             ].map(([cx, cy], idx) => (
-              <circle key={idx} cx={cx} cy={cy} r="2.5" fill="#6bebff" />
+              <circle key={idx} cx={cx} cy={cy} r="2.5" fill="var(--svg-primary)" />
             ))}
           </svg>
         </div>
@@ -222,7 +222,7 @@ export default function EnduranceTelemetry() {
                 y1="10"
                 x2={gx}
                 y2="62"
-                stroke="rgba(255,255,255,0.07)"
+                stroke="var(--svg-line)"
                 strokeWidth="1"
                 strokeDasharray="2 3"
               />
@@ -231,12 +231,12 @@ export default function EnduranceTelemetry() {
             {/* 5-Loop Elevation Fill & Line */}
             <path
               d="M 8 60 L 18 40 L 28 24 L 38 44 L 44 58 L 54 38 L 64 22 L 74 42 L 80 58 L 90 36 L 100 20 L 110 42 L 116 58 L 126 35 L 136 18 L 146 40 L 152 58 L 162 34 L 174 16 L 188 54 L 188 62 L 8 62 Z"
-              fill="rgba(249,206,251,0.10)"
+              fill="var(--svg-node-active-bg)"
             />
             <polyline
               points="8,60 18,40 28,24 38,44 44,58 54,38 64,22 74,42 80,58 90,36 100,20 110,42 116,58 126,35 136,18 146,40 152,58 162,34 174,16 188,54"
               fill="none"
-              stroke="#f9cefb"
+              stroke="var(--svg-accent)"
               strokeWidth="1.8"
               strokeLinejoin="round"
             />
@@ -247,7 +247,7 @@ export default function EnduranceTelemetry() {
                 x={24 + idx * 36}
                 y="73"
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.45)"
+                fill="var(--svg-subtext)"
                 fontSize="7.5"
                 fontFamily="monospace"
               >
@@ -285,19 +285,19 @@ export default function EnduranceTelemetry() {
           >
             {/* Legend */}
             <g fontSize="7" fontFamily="monospace">
-              <circle cx="14" cy="9" r="2.5" fill="#6bebff" />
-              <text x="20" y="11.5" fill="rgba(255,255,255,0.65)">
+              <circle cx="14" cy="9" r="2.5" fill="var(--svg-primary)" />
+              <text x="20" y="11.5" fill="var(--svg-subtext)">
                 SWIM
               </text>
-              <circle cx="56" cy="9" r="2.5" fill="#578cd6" />
-              <text x="62" y="11.5" fill="rgba(255,255,255,0.65)">
+              <circle cx="56" cy="9" r="2.5" fill="var(--svg-secondary)" />
+              <text x="62" y="11.5" fill="var(--svg-subtext)">
                 BIKE
               </text>
-              <circle cx="96" cy="9" r="2.5" fill="#f9cefb" />
-              <text x="102" y="11.5" fill="rgba(255,255,255,0.65)">
+              <circle cx="96" cy="9" r="2.5" fill="var(--svg-accent)" />
+              <text x="102" y="11.5" fill="var(--svg-subtext)">
                 RUN
               </text>
-              <text x="190" y="11.5" textAnchor="end" fill="#34d399">
+              <text x="190" y="11.5" textAnchor="end" fill="var(--svg-emerald)">
                 16 WKS
               </text>
             </g>
@@ -318,7 +318,7 @@ export default function EnduranceTelemetry() {
                     width="7.5"
                     height={runH}
                     rx="1"
-                    fill="#f9cefb"
+                    fill="var(--svg-accent)"
                     opacity="0.85"
                   />
                   <rect
@@ -327,7 +327,7 @@ export default function EnduranceTelemetry() {
                     width="7.5"
                     height={bikeH}
                     rx="1"
-                    fill="#578cd6"
+                    fill="var(--svg-secondary)"
                     opacity="0.9"
                   />
                   <rect
@@ -336,7 +336,7 @@ export default function EnduranceTelemetry() {
                     width="7.5"
                     height={swimH}
                     rx="1"
-                    fill="#6bebff"
+                    fill="var(--svg-primary)"
                     opacity="0.95"
                   />
                 </g>

@@ -44,7 +44,7 @@ export default function HeroSpotlight({ children }: HeroSpotlightProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            "linear-gradient(to right, var(--hero-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
           maskImage:
             "radial-gradient(ellipse 85% 85% at 50% 45%, #000 55%, transparent 100%)",
@@ -59,7 +59,7 @@ export default function HeroSpotlight({ children }: HeroSpotlightProps) {
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           background:
-            "radial-gradient(460px circle at var(--spot-x) var(--spot-y), rgba(107, 235, 255, 0.10), rgba(87, 140, 214, 0.03) 45%, transparent 75%)",
+            "radial-gradient(460px circle at var(--spot-x) var(--spot-y), var(--hero-spot), var(--hero-spot-mid) 45%, transparent 75%)",
         }}
       />
 
