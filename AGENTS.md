@@ -11,12 +11,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Static Export Only:** `next.config.ts` enforces `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }`.
 - **Forbidden Features:** NEVER create Next.js `/api` routes, Server Actions, dynamic SSR (`cookies()`, `headers()`), or `next/image` optimization requiring a Node server. All interactivity must run client-side (`"use client"` isolated to leaf components).
 
-## Design System (Raycast Precision Dark Aesthetic)
-- **Tokens (`tailwind.config.ts`):** Canvas `#050505` (`brand.background`), Text `#F5F5F5` (`brand.text`), Primary `#6bebff` (`brand.primary`), Secondary `#578cd6` (`brand.secondary`), Accent `#f9cefb` (`brand.accent`).
-- **Typography:** Headings/Display in `Bebas Neue` or `Outfit` (`font-sans`); metrics, status badges, and architecture tags in `Space Mono` (`font-mono`).
-- **Surface Rules:** Bento cards with `1px` crisp borders (`border-white/10`), subtle surface elevation (`bg-white/[0.02]`), progressive disclosure (tabs/drawers for dense tables), generous section bottom spacing (`py-20` / `mb-24`), zero visual clutter.
+## Design System (Mobbin Editorial Gallery-Light Aesthetic)
+- **Tokens (`tailwind.config.ts`):** Primary Canvas `#FFFFFF` (`brand.background`), Alternating Band Surface `#F8F9FA` (`brand.surface`), Hairline Border `#E5E7EB` (`brand.border`), Primary Ink `#111111` (`brand.text`), Secondary Muted Text `#52525B` (`brand.muted`), Focal Accent `#2563EB` (`brand.primary`), Soft Tint Badge `#EFF6FF` (`brand.primaryTint`).
+- **Typography:** Headings/Display in `Outfit` (`font-sans`) or `Bebas Neue` (`font-bebas`); metrics, floating index badges (`01`–`05`), status tags, and architecture labels in `Space Mono` (`font-mono`).
+- **Surface Rules:** Elevated white gallery cards (`#FFFFFF`) with `1px solid #E5E7EB` hairlines and soft diffused elevation shadows (`0 8px 30px rgba(0,0,0,0.04)`), `#111111` background with `#FFFFFF` text `rounded-full` primary action pills, spring hover elevations (`y: -4`), alternating `#FFFFFF` / `#F8F9FA` section bands, progressive disclosure for dense specs/tables, and zero visual clutter.
 
 ## Git & Deployment Workflow
 - **Production Trigger:** Cloudflare Pages auto-builds `out/` strictly from `origin/main`.
-- **Branch Discipline:** Do all work on feature branches (e.g., `update/dec-2026`). Never push untested changes directly to `main`.
+- **Branch Discipline:** Do all work on feature branches (e.g., `feat/...` or `exp/...`). Never push untested changes directly to `main`.
 - **Pre-Merge Gate:** Run `npm run predeploy-check` (`npm run lint && npm run build`) and verify zero TypeScript, ESLint, hydration, or static-export errors before merging to `main`.

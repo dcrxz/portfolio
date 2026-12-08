@@ -24,7 +24,7 @@ const STACK_NODES: StackNodeSpec[] = [
     transport: "Encrypted peer-to-peer WireGuard",
     boundary: "Zero public ports; device-key ACLs",
     summary: "Isolated private mesh connecting local workstations and home-lab nodes.",
-    color: "var(--svg-primary)",
+    color: "#2563EB",
   },
   {
     id: "caddy",
@@ -34,7 +34,7 @@ const STACK_NODES: StackNodeSpec[] = [
     transport: "Automated HTTPS / TLS termination",
     boundary: "Internal mesh DNS routing",
     summary: "Clean subdomain routing with automatic certificate renewal and header hygiene.",
-    color: "var(--svg-primary)",
+    color: "#111111",
   },
   {
     id: "ollama",
@@ -44,7 +44,7 @@ const STACK_NODES: StackNodeSpec[] = [
     transport: "Local OpenAI-compatible HTTP API",
     boundary: "100% on-premise; zero prompt leakage",
     summary: "Quantized open-weight models for spec drafting, code review, and local evals.",
-    color: "var(--svg-secondary)",
+    color: "#2563EB",
   },
   {
     id: "langfuse",
@@ -54,7 +54,7 @@ const STACK_NODES: StackNodeSpec[] = [
     transport: "Async OpenTelemetry span ingestion",
     boundary: "Self-hosted telemetry database",
     summary: "Tracks prompt versions, token latency spans, and rubric regression scores.",
-    color: "var(--svg-accent)",
+    color: "#2563EB",
   },
   {
     id: "n8n",
@@ -64,7 +64,7 @@ const STACK_NODES: StackNodeSpec[] = [
     transport: "Internal webhooks & cron triggers",
     boundary: "Containerized worker; scoped secrets",
     summary: "Orchestrates agent pipelines, file ingestion, retries, and structured alerts.",
-    color: "var(--svg-emerald)",
+    color: "#059669",
   },
 ];
 
@@ -74,11 +74,11 @@ export default function AiStackTopology() {
     STACK_NODES.find((node) => node.id === selectedId) ?? STACK_NODES[2];
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 space-y-5">
+    <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-6 shadow-mobbin space-y-5">
       {/* Compact Header + Quick Layer Pills */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-xs text-brand-primary">
-          <Sparkles className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#111111]">
+          <Sparkles className="h-4 w-4 shrink-0 text-[#2563EB]" />
           <span>CONTAINER TOPOLOGY // DOCKER COMPOSE (LINUX)</span>
         </div>
 
@@ -88,10 +88,10 @@ export default function AiStackTopology() {
               key={node.id}
               type="button"
               onClick={() => setSelectedId(node.id)}
-              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition ${
+              className={`rounded-full border px-3 py-1 font-mono text-[11px] transition ${
                 active.id === node.id
-                  ? "border-brand-primary/60 bg-brand-primary/15 text-brand-primary font-bold"
-                  : "border-white/10 bg-[#08090C] text-neutral-400 hover:text-brand-text"
+                  ? "border-[#111111] bg-[#111111] text-[#FFFFFF] font-bold"
+                  : "border-[#E5E7EB] bg-[#F8F9FA] text-[#52525B] hover:border-[#111111]/40 hover:text-[#111111]"
               }`}
             >
               {node.label}
@@ -100,15 +100,15 @@ export default function AiStackTopology() {
         </div>
       </div>
 
-      {/* Wide Animated SVG Topology (Primary Focal Point) */}
-      <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#050608] p-3 sm:p-5">
+      {/* Wide Animated SVG Topology */}
+      <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-3 sm:p-5">
         <svg
           viewBox="0 0 880 230"
           className="w-full min-w-[640px] h-auto"
           role="img"
           aria-label="Self-hosted AI and observability stack topology diagram"
         >
-          <g stroke="var(--svg-line)" strokeWidth="2" fill="none">
+          <g stroke="#E5E7EB" strokeWidth="2" fill="none">
             <path d="M 176 115 L 236 115" />
             <path d="M 392 115 L 452 115" />
             <path d="M 616 100 C 655 100, 655 60, 696 60" />
@@ -119,7 +119,7 @@ export default function AiStackTopology() {
           <motion.path
             d="M 176 115 L 236 115"
             fill="none"
-            stroke="var(--svg-primary)"
+            stroke="#2563EB"
             strokeWidth="2.2"
             strokeDasharray="6 10"
             animate={{ strokeDashoffset: [32, 0] }}
@@ -128,7 +128,7 @@ export default function AiStackTopology() {
           <motion.path
             d="M 392 115 L 452 115"
             fill="none"
-            stroke="var(--svg-secondary)"
+            stroke="#111111"
             strokeWidth="2.2"
             strokeDasharray="6 10"
             animate={{ strokeDashoffset: [32, 0] }}
@@ -137,7 +137,7 @@ export default function AiStackTopology() {
           <motion.path
             d="M 616 100 C 655 100, 655 60, 696 60"
             fill="none"
-            stroke="var(--svg-accent)"
+            stroke="#2563EB"
             strokeWidth="2.2"
             strokeDasharray="5 9"
             animate={{ strokeDashoffset: [28, 0] }}
@@ -146,7 +146,7 @@ export default function AiStackTopology() {
           <motion.path
             d="M 616 130 C 655 130, 655 170, 696 170"
             fill="none"
-            stroke="var(--svg-emerald)"
+            stroke="#059669"
             strokeWidth="2.2"
             strokeDasharray="5 9"
             animate={{ strokeDashoffset: [28, 0] }}
@@ -155,7 +155,7 @@ export default function AiStackTopology() {
           <motion.path
             d="M 780 94 L 780 136"
             fill="none"
-            stroke="var(--svg-primary)"
+            stroke="#2563EB"
             strokeWidth="1.8"
             strokeDasharray="4 6"
             animate={{ strokeDashoffset: [20, 0] }}
@@ -183,15 +183,15 @@ export default function AiStackTopology() {
                   width={box.w}
                   height={box.h}
                   rx="12"
-                  fill={isSelected ? "var(--svg-node-active-bg)" : "var(--svg-node-bg)"}
-                  stroke={isSelected ? spec.color : "var(--svg-node-border)"}
-                  strokeWidth={isSelected ? "1.8" : "1"}
+                  fill={isSelected ? "#EFF6FF" : "#FFFFFF"}
+                  stroke={isSelected ? "#2563EB" : "#E5E7EB"}
+                  strokeWidth={isSelected ? "1.8" : "1.2"}
                 />
                 <circle cx={box.x + 16} cy={box.y + 18} r="4" fill={spec.color} />
                 <text
                   x={box.x + 28}
                   y={box.y + 22}
-                  fill="var(--svg-muted)"
+                  fill="#52525B"
                   fontSize="9"
                   fontFamily="monospace"
                 >
@@ -201,7 +201,7 @@ export default function AiStackTopology() {
                   x={box.x + box.w / 2}
                   y={box.y + 43}
                   textAnchor="middle"
-                  fill="var(--svg-text)"
+                  fill="#111111"
                   fontSize="12.5"
                   fontWeight="700"
                 >
@@ -211,7 +211,7 @@ export default function AiStackTopology() {
                   x={box.x + box.w / 2}
                   y={box.y + 60}
                   textAnchor="middle"
-                  fill="var(--svg-subtext)"
+                  fill="#52525B"
                   fontSize="10"
                   fontFamily="monospace"
                 >
@@ -224,23 +224,25 @@ export default function AiStackTopology() {
       </div>
 
       {/* Compact Selected Node Telemetry Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-xl border border-white/10 bg-[#08090C] p-4 font-mono text-xs">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-4 font-mono text-xs">
         <div>
-          <div className="text-[10px] uppercase text-neutral-500">{active.layer}</div>
-          <div className="mt-1 font-sans text-sm font-bold text-brand-text">
+          <div className="text-[10px] font-bold uppercase text-[#2563EB]">
+            {active.layer}
+          </div>
+          <div className="mt-1 font-sans text-sm font-bold text-[#111111]">
             {active.label}
           </div>
-          <div className="mt-0.5 font-sans text-xs text-neutral-400">
+          <div className="mt-0.5 font-sans text-xs text-[#52525B]">
             {active.summary}
           </div>
         </div>
-        <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-3">
-          <div className="text-[10px] uppercase text-neutral-500">TRANSPORT</div>
-          <div className="mt-1 text-neutral-200">{active.transport}</div>
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-3">
+          <div className="text-[10px] uppercase text-[#52525B]">TRANSPORT</div>
+          <div className="mt-1 text-[#111111]">{active.transport}</div>
         </div>
-        <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-3">
-          <div className="text-[10px] uppercase text-neutral-500">BOUNDARY</div>
-          <div className="mt-1 text-neutral-200">{active.boundary}</div>
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-3">
+          <div className="text-[10px] uppercase text-[#52525B]">BOUNDARY</div>
+          <div className="mt-1 text-[#111111]">{active.boundary}</div>
         </div>
       </div>
     </div>

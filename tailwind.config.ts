@@ -9,36 +9,44 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // BRAND COLORS MATRIX: Your exact custom palette values
+      // MOBBIN EDITORIAL GALLERY-LIGHT PALETTE (exp/mobbin-ui)
       colors: {
         brand: {
-          text: '#F5F5F5',        // Near-white crisp readability text
-          background: '#050505',  // Solid deep midnight canvas background
-          primary: '#6bebff',     // Vibrant electric cyan accent
-          secondary: '#578cd6',   // Deep sky blue layout components
-          accent: '#f9cefb',      // Soft pastel neon violet highlight nodes
+          background: "#FFFFFF",   // Primary crisp gallery canvas
+          surface: "#F8F9FA",      // Alternating section band surface
+          border: "#E5E7EB",       // 1px hairline card border
+          text: "#111111",         // Primary editorial ink
+          muted: "#52525B",        // Secondary muted copy
+          primary: "#2563EB",      // Crisp cobalt blue focal accent
+          primaryTint: "#EFF6FF",  // Soft cobalt tint badge background
+          secondary: "#1D4ED8",    // Deep cobalt secondary highlight
+          accent: "#111111",       // High-contrast ink pill accent
         },
       },
-      // TYPOGRAPHY CONFIGURATION: Your exact font scaling
+      // DIFFUSED GALLERY ELEVATION SHADOWS
+      boxShadow: {
+        mobbin: "0 8px 30px rgba(0, 0, 0, 0.04)",
+        "mobbin-hover": "0 14px 38px rgba(17, 17, 17, 0.08)",
+      },
+      // TYPOGRAPHY CONFIGURATION
       fontSize: {
-        sm: '0.750rem',
-        base: '1rem',
-        xl: '1.333rem',
-        '2xl': '1.777rem',
-        '3xl': '2.369rem',
-        '4xl': '3.158rem',
-        '5xl': '4.210rem',
+        sm: "0.750rem",
+        base: "1rem",
+        xl: "1.333rem",
+        "2xl": "1.777rem",
+        "3xl": "2.369rem",
+        "4xl": "3.158rem",
+        "5xl": "4.210rem",
       },
-      // FONT STACK ROUTING: Tied exactly to your layout.tsx variables
+      // FONT STACK ROUTING
       fontFamily: {
-        sans: ['var(--font-sans)', 'sans-serif'],   // Maps to Outfit
-        mono: ['var(--font-mono)', 'monospace'],    // Maps to Space Mono
-        bebas: ['var(--font-bebas)', 'sans-serif'], // Maps to Bebas Neue
+        sans: ["var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+        bebas: ["var(--font-bebas)", "sans-serif"],
       },
-      // WEIGHT MATRIX: Text thickness configurations
       fontWeight: {
-        normal: '400',
-        bold: '700',
+        normal: "400",
+        bold: "700",
       },
     },
   },

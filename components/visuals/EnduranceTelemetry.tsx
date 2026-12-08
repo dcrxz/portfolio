@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { Trophy } from "lucide-react";
 
 const TRI_WEEKS = [
@@ -22,65 +23,79 @@ const TRI_WEEKS = [
   { swim: 0.9, bike: 1.8, run: 1.5 },
 ];
 
+const CARD_SPRING = {
+  whileHover: { y: -4 },
+  transition: { type: "spring" as const, stiffness: 360, damping: 26 },
+};
+
 export default function EnduranceTelemetry() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {/* 01: Standard Chartered Hanoi Marathon */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between space-y-3">
+      <motion.div
+        {...CARD_SPRING}
+        className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 shadow-mobbin hover:shadow-mobbin-hover flex flex-col justify-between space-y-3"
+      >
         <div className="space-y-2">
-          <div className="flex items-center justify-between font-mono text-xs text-brand-primary">
-            <span>MARATHON</span>
+          <div className="flex items-center justify-between font-mono text-xs font-bold text-[#2563EB]">
+            <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px]">
+              MARATHON
+            </span>
             <Trophy className="h-3.5 w-3.5" />
           </div>
-          <div className="text-xl font-bold text-brand-text">42.2 km</div>
-          <div className="text-xs font-medium text-neutral-300">
+          <div className="text-xl font-bold text-[#111111]">42.2 km</div>
+          <div className="text-xs font-medium text-[#52525B]">
             Standard Chartered Hanoi Marathon
           </div>
         </div>
 
         {/* Closed-Loop Hanoi Route Silhouette SVG */}
-        <div className="rounded-xl border border-white/[0.07] bg-[#08090C] p-2.5">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-2.5">
           <svg
             viewBox="0 0 200 76"
             className="w-full h-auto"
             role="img"
             aria-label="Hanoi Marathon closed-loop route silhouette"
           >
-            {/* Subtle West Lake / River Grid Reference */}
             <line
               x1="8"
               y1="64"
               x2="192"
               y2="64"
-              stroke="var(--svg-line)"
+              stroke="#E5E7EB"
               strokeWidth="1"
             />
-            {/* Closed-loop course inspired by West Lake -> Long Bien -> Hoan Kiem */}
             <path
               d="M 46 54 C 24 48, 22 22, 48 16 C 70 10, 92 22, 108 18 C 134 12, 168 18, 174 36 C 178 50, 152 60, 124 56 C 98 52, 74 62, 46 54 Z"
-              fill="var(--svg-node-active-bg)"
-              stroke="var(--svg-primary)"
+              fill="#EFF6FF"
+              stroke="#2563EB"
               strokeWidth="2"
               strokeLinejoin="round"
             />
-            {/* Start / Finish Hoan Kiem Marker */}
-            <circle cx="96" cy="55" r="4" fill="var(--color-brand-background)" stroke="var(--svg-primary)" strokeWidth="2" />
-            <circle cx="96" cy="55" r="1.8" fill="var(--svg-accent)" />
+            <circle
+              cx="96"
+              cy="55"
+              r="4"
+              fill="#FFFFFF"
+              stroke="#111111"
+              strokeWidth="2"
+            />
+            <circle cx="96" cy="55" r="1.8" fill="#2563EB" />
             <rect
               x="128"
               y="6"
               width="62"
               height="16"
               rx="4"
-              fill="var(--svg-node-active-bg)"
-              stroke="var(--svg-primary)"
-              strokeWidth="0.8"
+              fill="#FFFFFF"
+              stroke="#E5E7EB"
+              strokeWidth="1"
             />
             <text
               x="159"
               y="17"
               textAnchor="middle"
-              fill="var(--svg-primary)"
+              fill="#111111"
               fontSize="8.5"
               fontFamily="monospace"
               fontWeight="700"
@@ -90,39 +105,43 @@ export default function EnduranceTelemetry() {
           </svg>
         </div>
 
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-[#52525B]">
           18-week polarized 80/20 block periodization and aerobic threshold pacing.
         </p>
-      </div>
+      </motion.div>
 
       {/* 02: National MILO Marathon Qualifier */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between space-y-3">
+      <motion.div
+        {...CARD_SPRING}
+        className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 shadow-mobbin hover:shadow-mobbin-hover flex flex-col justify-between space-y-3"
+      >
         <div className="space-y-2">
-          <div className="flex items-center justify-between font-mono text-xs text-brand-secondary">
-            <span>HALF MARATHON PR</span>
+          <div className="flex items-center justify-between font-mono text-xs font-bold text-[#2563EB]">
+            <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px]">
+              HALF MARATHON PR
+            </span>
             <Trophy className="h-3.5 w-3.5" />
           </div>
-          <div className="text-xl font-bold text-brand-text">1:44:30</div>
-          <div className="text-xs font-medium text-neutral-300">
+          <div className="text-xl font-bold text-[#111111]">1:44:30</div>
+          <div className="text-xs font-medium text-[#52525B]">
             National MILO Marathon Qualifier
           </div>
         </div>
 
         {/* Pacing Split Bars + Negative Split Sparkline SVG */}
-        <div className="rounded-xl border border-white/[0.07] bg-[#08090C] p-2.5">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-2.5">
           <svg
             viewBox="0 0 200 76"
             className="w-full h-auto"
             role="img"
             aria-label="Half marathon negative split pacing chart against qualifying threshold"
           >
-            {/* Qualifying Threshold Line */}
             <line
               x1="10"
               y1="26"
               x2="190"
               y2="26"
-              stroke="var(--svg-accent)"
+              stroke="#111111"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
@@ -130,14 +149,13 @@ export default function EnduranceTelemetry() {
               x="188"
               y="21"
               textAnchor="end"
-              fill="var(--svg-accent)"
+              fill="#52525B"
               fontSize="7.5"
               fontFamily="monospace"
             >
               QUALIFY THRESHOLD
             </text>
 
-            {/* 5km Split Bars (progressive negative split speed) */}
             {[
               { x: 18, h: 28, label: "5K" },
               { x: 60, h: 32, label: "10K" },
@@ -151,15 +169,15 @@ export default function EnduranceTelemetry() {
                   width="24"
                   height={bar.h}
                   rx="3"
-                  fill="var(--svg-node-active-bg)"
-                  stroke="var(--svg-secondary)"
-                  strokeWidth="0.9"
+                  fill="#EFF6FF"
+                  stroke="#E5E7EB"
+                  strokeWidth="1"
                 />
                 <text
                   x={bar.x + 12}
                   y="73"
                   textAnchor="middle"
-                  fill="var(--svg-subtext)"
+                  fill="#52525B"
                   fontSize="7.5"
                   fontFamily="monospace"
                 >
@@ -168,11 +186,10 @@ export default function EnduranceTelemetry() {
               </g>
             ))}
 
-            {/* Negative Split Sparkline */}
             <polyline
               points="30,36 72,32 114,26 156,18"
               fill="none"
-              stroke="var(--svg-primary)"
+              stroke="#2563EB"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -183,38 +200,42 @@ export default function EnduranceTelemetry() {
               [114, 26],
               [156, 18],
             ].map(([cx, cy], idx) => (
-              <circle key={idx} cx={cx} cy={cy} r="2.5" fill="var(--svg-primary)" />
+              <circle key={idx} cx={cx} cy={cy} r="2.5" fill="#2563EB" />
             ))}
           </svg>
         </div>
 
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-[#52525B]">
           Hit regional championship qualifying standard through lactate threshold splits.
         </p>
-      </div>
+      </motion.div>
 
       {/* 03: Backyard Ultra Trail Race */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between space-y-3">
+      <motion.div
+        {...CARD_SPRING}
+        className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 shadow-mobbin hover:shadow-mobbin-hover flex flex-col justify-between space-y-3"
+      >
         <div className="space-y-2">
-          <div className="flex items-center justify-between font-mono text-xs text-brand-accent">
-            <span>TRAIL ULTRA</span>
+          <div className="flex items-center justify-between font-mono text-xs font-bold text-[#2563EB]">
+            <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px]">
+              TRAIL ULTRA
+            </span>
             <Trophy className="h-3.5 w-3.5" />
           </div>
-          <div className="text-xl font-bold text-brand-text">34 km (5 Loops)</div>
-          <div className="text-xs font-medium text-neutral-300">
+          <div className="text-xl font-bold text-[#111111]">34 km (5 Loops)</div>
+          <div className="text-xs font-medium text-[#52525B]">
             Backyard Ultra Trail Race
           </div>
         </div>
 
         {/* 5-Loop Cumulative Elevation Sparkline SVG */}
-        <div className="rounded-xl border border-white/[0.07] bg-[#08090C] p-2.5">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-2.5">
           <svg
             viewBox="0 0 200 76"
             className="w-full h-auto"
             role="img"
             aria-label="5-loop backyard ultra elevation profile sparkline"
           >
-            {/* Hourly Loop Dividers */}
             {[42, 78, 114, 150].map((gx) => (
               <line
                 key={gx}
@@ -222,21 +243,20 @@ export default function EnduranceTelemetry() {
                 y1="10"
                 x2={gx}
                 y2="62"
-                stroke="var(--svg-line)"
+                stroke="#E5E7EB"
                 strokeWidth="1"
                 strokeDasharray="2 3"
               />
             ))}
 
-            {/* 5-Loop Elevation Fill & Line */}
             <path
               d="M 8 60 L 18 40 L 28 24 L 38 44 L 44 58 L 54 38 L 64 22 L 74 42 L 80 58 L 90 36 L 100 20 L 110 42 L 116 58 L 126 35 L 136 18 L 146 40 L 152 58 L 162 34 L 174 16 L 188 54 L 188 62 L 8 62 Z"
-              fill="var(--svg-node-active-bg)"
+              fill="#EFF6FF"
             />
             <polyline
               points="8,60 18,40 28,24 38,44 44,58 54,38 64,22 74,42 80,58 90,36 100,20 110,42 116,58 126,35 136,18 146,40 152,58 162,34 174,16 188,54"
               fill="none"
-              stroke="var(--svg-accent)"
+              stroke="#111111"
               strokeWidth="1.8"
               strokeLinejoin="round"
             />
@@ -247,7 +267,7 @@ export default function EnduranceTelemetry() {
                 x={24 + idx * 36}
                 y="73"
                 textAnchor="middle"
-                fill="var(--svg-subtext)"
+                fill="#52525B"
                 fontSize="7.5"
                 fontFamily="monospace"
               >
@@ -257,52 +277,55 @@ export default function EnduranceTelemetry() {
           </svg>
         </div>
 
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-[#52525B]">
           Hourly loop elimination format testing systematic glycogen fueling and grit.
         </p>
-      </div>
+      </motion.div>
 
       {/* 04: Tabuelan Triathlon */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between space-y-3">
+      <motion.div
+        {...CARD_SPRING}
+        className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 shadow-mobbin hover:shadow-mobbin-hover flex flex-col justify-between space-y-3"
+      >
         <div className="space-y-2">
-          <div className="flex items-center justify-between font-mono text-xs text-emerald-400">
-            <span>MULTI-SPORT</span>
+          <div className="flex items-center justify-between font-mono text-xs font-bold text-[#2563EB]">
+            <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px]">
+              MULTI-SPORT
+            </span>
             <Trophy className="h-3.5 w-3.5" />
           </div>
-          <div className="text-xl font-bold text-brand-text">117-Hr Build</div>
-          <div className="text-xs font-medium text-neutral-300">
+          <div className="text-xl font-bold text-[#111111]">117-Hr Build</div>
+          <div className="text-xs font-medium text-[#52525B]">
             Tabuelan Triathlon Finisher
           </div>
         </div>
 
         {/* 16-Week Swim/Bike/Run Volume Chart SVG */}
-        <div className="rounded-xl border border-white/[0.07] bg-[#08090C] p-2.5">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-2.5">
           <svg
             viewBox="0 0 200 76"
             className="w-full h-auto"
             role="img"
             aria-label="16-week triathlon swim bike run training volume bar chart"
           >
-            {/* Legend */}
             <g fontSize="7" fontFamily="monospace">
-              <circle cx="14" cy="9" r="2.5" fill="var(--svg-primary)" />
-              <text x="20" y="11.5" fill="var(--svg-subtext)">
+              <circle cx="14" cy="9" r="2.5" fill="#2563EB" />
+              <text x="20" y="11.5" fill="#52525B">
                 SWIM
               </text>
-              <circle cx="56" cy="9" r="2.5" fill="var(--svg-secondary)" />
-              <text x="62" y="11.5" fill="var(--svg-subtext)">
+              <circle cx="56" cy="9" r="2.5" fill="#111111" />
+              <text x="62" y="11.5" fill="#52525B">
                 BIKE
               </text>
-              <circle cx="96" cy="9" r="2.5" fill="var(--svg-accent)" />
-              <text x="102" y="11.5" fill="var(--svg-subtext)">
+              <circle cx="96" cy="9" r="2.5" fill="#93C5FD" />
+              <text x="102" y="11.5" fill="#52525B">
                 RUN
               </text>
-              <text x="190" y="11.5" textAnchor="end" fill="var(--svg-emerald)">
+              <text x="190" y="11.5" textAnchor="end" fill="#2563EB" fontWeight="700">
                 16 WKS
               </text>
             </g>
 
-            {/* Stacked Bars */}
             {TRI_WEEKS.map((wk, idx) => {
               const x = 10 + idx * 11.4;
               const scale = 3.8;
@@ -318,8 +341,7 @@ export default function EnduranceTelemetry() {
                     width="7.5"
                     height={runH}
                     rx="1"
-                    fill="var(--svg-accent)"
-                    opacity="0.85"
+                    fill="#93C5FD"
                   />
                   <rect
                     x={x}
@@ -327,8 +349,8 @@ export default function EnduranceTelemetry() {
                     width="7.5"
                     height={bikeH}
                     rx="1"
-                    fill="var(--svg-secondary)"
-                    opacity="0.9"
+                    fill="#111111"
+                    opacity="0.85"
                   />
                   <rect
                     x={x}
@@ -336,8 +358,7 @@ export default function EnduranceTelemetry() {
                     width="7.5"
                     height={swimH}
                     rx="1"
-                    fill="var(--svg-primary)"
-                    opacity="0.95"
+                    fill="#2563EB"
                   />
                 </g>
               );
@@ -345,10 +366,10 @@ export default function EnduranceTelemetry() {
           </svg>
         </div>
 
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-[#52525B]">
           16-week swim-bike-run conditioning protocol balanced alongside full-time product work.
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

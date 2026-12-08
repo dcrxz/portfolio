@@ -33,18 +33,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${outfit.variable} ${spaceMono.variable} ${bebasNeue.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();",
-          }}
-        />
-      </head>
-      <body className="min-h-screen bg-brand-background text-brand-text font-sans antialiased selection:bg-brand-primary selection:text-brand-background">
+      <body className="min-h-screen bg-[#FFFFFF] text-[#111111] font-sans antialiased selection:bg-[#EFF6FF] selection:text-[#2563EB]">
         {children}
       </body>
     </html>
