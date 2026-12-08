@@ -1,662 +1,1016 @@
-// ────────────────────────────────────────────────────────
-// 🛠️ NEXT SESSION WORKFLOW & RUNTIME BLUEPRINT
-// ────────────────────────────────────────────────────────
-//
-// STEP 1: LOCAL DEVELOPMENT & WATCH LOOP
-//   ▶ Command: npm run dev
-//   ▶ Check:   Open http://localhost:3000
-//   ▶ DevTools: Open F12 -> Network Tab -> Check "Disable Cache"
-//
-// STEP 2: PRE-FLIGHT COMPILATION TEST
-//   ▶ Command: npm run test-prod
-//   ▶ Reason:  Compiles production static assets locally to verify 
-//              centering, solid logo rendering, and font consistency.
-//   ▶ Exit:    Press Ctrl + C to kill the local test server.
-//
-// STEP 3: AUTOMATED DEPLOYMENT & SYNC
-//   ▶ Command: npm run deploy
-//   ▶ Actions: Automatically runs git stash config (--autostash), pulls 
-//              remote changes, runs next build, stages all files (-A), 
-//              commits, and pushes to origin main.
-//
-// STEP 4: PRODUCTION VERIFICATION (THE 3-MINUTE RULE)
-//   ▶ Wait:    Give the cloud server 2-3 minutes to process files.
-//   ▶ URL:     Navigate to https://dcrxz.com
-//   ▶ Action:  Force cache eviction to drop stale asset paths:
-//              - Windows / Linux: Ctrl + F5  or  Ctrl + Shift + R
-//
-// 💡 GIT WORKSPACE TIP:
-//   Before diving straight into heavy code edits next session, perform a 
-//   silent local commit on your notes and tracking files to keep your git 
-//   history clean and separated from your active development logic:
-//   ▶ git add TODO.md app/page.tsx
-//   ▶ git commit -m "docs: implement next session tasks architecture"
-// ────────────────────────────────────────────────────────
+"use client";
 
-import React from 'react';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Cpu,
+  Download,
+  FileCode2,
+  Gamepad2,
+  GitBranch,
+  Layers,
+  Mail,
+  Menu,
+  Music,
+  Play,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Trophy,
+  Activity,
+  X,
+} from "lucide-react";
+
+const NAV_LINKS = [
+  { href: "#builds", label: "01.Builds" },
+  { href: "#enterprise", label: "02.Enterprise" },
+  { href: "#infrastructure", label: "03.AI_Stack" },
+  { href: "#audio", label: "04.Audio" },
+  { href: "#endurance", label: "05.Endurance" },
+  { href: "#contact", label: "06.Connect" },
+];
+
+const FADE_UP = {
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.45, ease: "easeOut" as const },
+};
+
+const TRI_SPECS = [
+  {
+    file: "rules.md",
+    tag: "CONSTRAINTS & PHYSICS",
+    accent: "text-brand-primary border-brand-primary/30 bg-brand-primary/10",
+    summary:
+      "Enforces a fixed 1/60s timestep accumulator loop, immutable file boundaries, explicit TypeScript/canvas contracts, and zero external physics dependencies.",
+    catchNote:
+      "Intercepted variable-frame jump drift from raw requestAnimationFrame deltas by locking fixed-step physics clamping.",
+  },
+  {
+    file: "gdd.md",
+    tag: "SYSTEMS & MECHANICS",
+    accent: "text-brand-secondary border-brand-secondary/30 bg-brand-secondary/10",
+    summary:
+      "Defines core traversal loops, elemental boot mechanics (fire / water / ice), collision priority matrices, and exact velocity/damping thresholds.",
+    catchNote:
+      "Prevented agent context drift across multi-sprint feature additions by separating mechanics specs from rendering code.",
+  },
+  {
+    file: "progress.md",
+    tag: "MILESTONE GATES",
+    accent: "text-brand-accent border-brand-accent/30 bg-brand-accent/10",
+    summary:
+      "Tracks sequential Git milestone completions and regression checkpoints so each playable build is verified before expanding scope.",
+    catchNote:
+      "Enforced atomic commits and rollback-safe milestone freezes between mechanics experiments.",
+  },
+];
+
+const ENTERPRISE_DOMAINS = [
+  {
+    id: "migration",
+    label: "01 // Platform Migration & Governance",
+    headline: "Operational transformation beyond technical lift-and-shift",
+    problem:
+      "Moving a core AI-enabled practice ecosystem to a new environment while keeping content, users, roles, SSO, reporting, and support reliable.",
+    execution:
+      "Coordinated identity/access readiness, UAT criteria, reporting parity checks, and cross-functional swimlanes across IT, security, content, and operations.",
+    artifacts: [
+      "Versioned End-to-End Launch Checklist SOP",
+      "17-Deliverable Documentation & Handoff Portfolio",
+      "SSO, Allowlisting & Role Permission Audit Matrices",
+    ],
+    outcome:
+      "Converted fragmented launch steps into an auditable governance standard while separating open reporting dependencies from cutover acceptance.",
+  },
+  {
+    id: "pilots",
+    label: "02 // Controlled Pilots & Adaptive Strategy",
+    headline: "Evidence engines built to answer: Scale, Iterate, or Stop",
+    problem:
+      "Evaluating emerging virtual-delivery and adaptive-learning platforms under real operational constraints before multi-year enterprise commitments.",
+    execution:
+      "Designed pre/during/post operating models, defined cohort comparison criteria, and separated technical proof-of-concept capability from enterprise readiness.",
+    artifacts: [
+      "Scale / Iterate / Stop Pilot Decision Matrix",
+      "6Es Platform Evaluation & AGES Learning-Science Rubric",
+      "RFI Discovery & Cohort Readiness Frameworks",
+    ],
+    outcome:
+      "Secured leadership approval for structured multi-cohort expansion while keeping AI features behind explicit security and privacy gates.",
+  },
+  {
+    id: "analytics",
+    label: "03 // API Contracts, Analytics & AI Governance",
+    headline: "Field-level data parity and responsible AI controls",
+    problem:
+      "Unsynchronized schemas between learning platforms, coaching workflows, and reporting dashboards—plus overlapping AI authoring tool lifecycles.",
+    execution:
+      "Authored event-driven data contracts, diagnosed adoption bottlenecks via root-cause analysis, and built license/usage health reporting with privacy gates.",
+    artifacts: [
+      "Event Payload & Taxonomy Validation Contracts",
+      "License Rotation & Usage Exception Reporting",
+      "AI Consent, Privacy & Retention Review Checklists",
+    ],
+    outcome:
+      "Prevented premature cutover assumptions by verifying raw API payloads against vendor claims and earned Bronze-level industry recognition on a cross-functional GenAI learning integration.",
+  },
+];
+
+const AI_AUDIT_LOG = [
+  {
+    area: "2D Canvas Physics Loop",
+    plausible: "Smooth jump & dash code generated via requestAnimationFrame.",
+    defect: "Uncapped frame deltas caused variable jump arcs and wall clipping across refresh rates.",
+    fix: "Mandated 1/60s fixed-timestep accumulator clamping in rules.md with boundary regression checks.",
+  },
+  {
+    area: "Enterprise API Schema Mapping",
+    plausible: "Clean unified JSON payload connecting LMS and simulation endpoints.",
+    defect: "Synthesized user-ID keys and completion enums absent from live vendor REST contracts.",
+    fix: "Audited raw swagger specifications and enforced strict separation between verified fields and assumptions.",
+  },
+  {
+    area: "Simulation Scoring Rubrics",
+    plausible: "Fluent conversational evaluation prompts for learner roleplays.",
+    defect: "Rewarded surface politeness tokens while missing actual diagnostic and resolution accuracy.",
+    fix: "Anchored rubrics to observable behavioral criteria mapped to the AGES learning-science model.",
+  },
+  {
+    area: "Static Next.js Build Routing",
+    plausible: "Client hooks mixed into server layouts compiled locally without warnings.",
+    defect: "Triggered hydration mismatches and broken metadata on static CDN deployment.",
+    fix: "Isolated 'use client' leaf boundaries and enforced pre-merge static build verification.",
+  },
+];
 
 export default function Portfolio() {
+  const [activeSpec, setActiveSpec] = useState(0);
+  const [activeDomain, setActiveDomain] = useState(0);
+  const [activeAudit, setActiveAudit] = useState(0);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F5F5F5] antialiased selection:bg-[#6bebff] selection:text-[#050505] font-sans overflow-hidden m-0 p-0">
-      
-      {/* ──────────────────────────────────────────────────────── */}
-      {/* GLOBAL HEADER PANEL                                      */}
-      {/* ──────────────────────────────────────────────────────── */}
-      <nav style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        zIndex: 100,
-        backgroundColor: 'rgba(5, 5, 5, 0.8)',
-        backdropFilter: 'blur(8px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.05)'
-      }}>
+    <div className="relative min-h-screen bg-brand-background text-brand-text">
+      {/* Subtle Top Radial Glow (Raycast Accent) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_65%_50%_at_50%_-10%,rgba(107,235,255,0.12),rgba(87,140,214,0.04)_55%,transparent_100%)]"
+      />
 
-        {/* THE INNER CONTENT ALIGNMENT LAYER: Forces the links to align with the page columns */}
-        <div style={{
-          width: '100%',
-          maxWidth: '1440px',
-          margin: '0 auto',
-          paddingLeft: '1.25rem',
-          paddingRight: '1.25rem',
-          height: '4rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          boxSizing: 'border-box'
-        }}>
-
-          {/* LOGO / IDENTITY BLOCK */}
-          <a href="#overview" style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '0.75rem',
-            color: '#F5F5F5', 
-            fontWeight: 'bold', 
-            textDecoration: 'none', 
-            fontSize: '0.875rem' 
-          }}>
-            {/* THE LOGO ICON WRAPPER: Solid Minimalist Background */}
-            <div style={{ 
-              width: '1.5rem', 
-              height: '1.5rem', 
-              borderRadius: '0.375rem',
-              backgroundColor: '#171717',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              overflow: 'hidden'
-            }}>
-              <img 
-                src="/images/logo.png" 
-                alt="Logo" 
-                style={{ 
-                  width: '100%', 
-                  height: '100%', 
-                  objectFit: 'cover',
-                  display: 'block'
-                }} 
+      {/* ──────────────────────────────────────────────────────── */}
+      {/* FIXED NAVIGATION BAR                                     */}
+      {/* ──────────────────────────────────────────────────────── */}
+      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-brand-background/80 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <a
+            href="#overview"
+            className="flex items-center gap-3 text-sm font-bold tracking-tight text-brand-text hover:text-brand-primary transition-colors"
+          >
+            <div className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border border-white/10 bg-neutral-900">
+              <img
+                src="/images/logo.png"
+                alt="Darwin Ernest Cruz Monogram"
+                className="h-full w-full object-cover"
               />
             </div>
             <span>Darwin Ernest Cruz</span>
           </a>
 
-          {/* LINK MODULE DECK */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'monospace', fontSize: '0.75rem' }}>
-            <a href="#overview" style={{ color: '#a3a3a3', textDecoration: 'none' }}>Overview</a>
-            <span style={{ color: '#262626' }}>|</span>
-            <a href="#performance" style={{ color: '#a3a3a3', textDecoration: 'none' }}>Performance</a>
-            <span style={{ color: '#262626' }}>|</span>
-            <a href="#pipeline" style={{ color: '#a3a3a3', textDecoration: 'none' }}>Pipelines</a>
-            <span style={{ color: '#262626' }}>|</span>
-            <a href="#creative" style={{ color: '#a3a3a3', textDecoration: 'none' }}>Creative</a>
-            <span style={{ color: '#262626' }}>|</span>
-            <a href="#contact" style={{ color: '#a3a3a3', textDecoration: 'none' }}>Connect</a>
-          </div>
+          <nav className="hidden md:flex items-center gap-6 font-mono text-xs text-neutral-400">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-brand-primary transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
+          <div className="flex items-center gap-2">
+            <a
+              href="/Darwin_Cruz_Resume.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-bold text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition-colors"
+            >
+              <Download className="h-3.5 w-3.5 text-brand-primary" />
+              <span>Resume PDF</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              aria-expanded={mobileNavOpen}
+              aria-controls="mobile-nav"
+              aria-label="Toggle navigation menu"
+              className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-neutral-300 hover:border-brand-primary/50 hover:text-brand-primary transition-colors"
+            >
+              {mobileNavOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
         </div>
-      </nav>
-      
-      {/* ──────────────────────────────────────────────────────── */}
-      {/* MAIN CONTAINER LAYOUT                                    */}
-      {/* ──────────────────────────────────────────────────────── */}
-      <main className="max-w-6xl mx-auto px-6 pt-16 pb-24 space-y-20">
 
+        {mobileNavOpen && (
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-white/[0.07] bg-brand-background/95 px-6 py-4"
+          >
+            <div className="grid grid-cols-2 gap-2 font-mono text-xs text-neutral-300">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileNavOpen(false)}
+                  className="rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 hover:border-brand-primary/50 hover:text-brand-primary transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 pt-16 pb-28 space-y-28">
         {/* ──────────────────────────────────────────────────────── */}
-        {/* SECTION 01: HERO / OVERVIEW MODULE (CENTERED)            */}
+        {/* HERO: 50/50 HYBRID POSITIONING                           */}
         {/* ──────────────────────────────────────────────────────── */}
-        <section id="overview" style={{ 
-          paddingTop: '8.5rem',
-          paddingBottom: '5rem', 
-          display: 'block', 
-          width: '100%',
-          boxSizing: 'border-box'
-        }}>
-          
-          <div style={{ 
-            maxWidth: '1200px',
-            margin: '0 auto',
-            display: 'flex', 
-            flexDirection: 'column', 
-            gap: '1.5rem',
-            textAlign: 'center',
-            alignItems: 'center'
-          }}>
-            
-            <span style={{ 
-              fontFamily: 'monospace', 
-              fontSize: '0.75rem', 
-              color: '#6bebff', 
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase'
-            }}>
-              LEAD SPECIALIST // LEARNING INNOVATION & TECHNOLOGY
-            </span>
-            
-            <h1 style={{ 
-              fontSize: '3rem', 
-              fontWeight: 'bold', 
-              color: '#F5F5F5', 
-              letterSpacing: '-0.03em', 
-              lineHeight: '1.1', 
-              margin: '0 auto',
-              maxWidth: '46rem'
-            }}>
-              Engineering high-volume, behavior-mapped creatives.
+        <section id="overview" className="pt-8 pb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-4xl space-y-6"
+          >
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-brand-primary">
+              <span className="h-2 w-2 rounded-full bg-brand-primary animate-pulse" />
+              <span>AI PRODUCT ORCHESTRATION // LEARNING INNOVATION &amp; TECHNOLOGY</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-brand-text leading-[1.12]">
+              Architecting AI-orchestrated products and{" "}
+              <span className="text-brand-primary">governed learning systems</span> that scale.
             </h1>
-            
-            <p style={{ 
-              fontSize: '1rem', 
-              color: '#a3a3a3', 
-              lineHeight: '1.6', 
-              margin: '0 auto',
-              maxWidth: '38rem'
-            }}>
-              Building highly optimized, multi-source content generation systems leveraging learning science first and artificial intelligence second.
-            </p>
-            
-          </div>
 
+            <p className="max-w-3xl text-base sm:text-xl text-neutral-300 leading-relaxed">
+              Understand first. Then build. I bridge enterprise learning-technology strategy with hands-on spec-driven engineering—translating ambiguous operational problems, learning science, and local AI workflows into verifiable systems and decision-ready artifacts.
+            </p>
+
+            {/* Primary CTA Strip */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="mailto:dcrxz@pm.me"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 font-mono text-xs font-bold text-brand-background hover:brightness-110 transition"
+              >
+                <Mail className="h-4 w-4" />
+                <span>dcrxz@pm.me</span>
+              </a>
+
+              <a
+                href="/Darwin_Cruz_Resume.pdf"
+                download
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-5 py-2.5 font-mono text-xs font-bold text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition"
+              >
+                <Download className="h-4 w-4 text-brand-primary" />
+                <span>DOWNLOAD RESUME (PDF)</span>
+              </a>
+
+              <a
+                href="https://github.com/dcrxz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-transparent px-4 py-2.5 font-mono text-xs text-neutral-300 hover:border-white/25 hover:text-white transition"
+              >
+                <GitBranch className="h-3.5 w-3.5 text-brand-secondary" />
+                <span>github.com/dcrxz</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </motion.div>
         </section>
 
         {/* ──────────────────────────────────────────────────────── */}
-        {/* SECTION 02: PERFORMANCE ENGINE & ROI METRICS             */}
+        {/* SECTION 01: MINIMALIST 2D TRAVERSAL PROTOTYPE (SPOTLIGHT)*/}
         {/* ──────────────────────────────────────────────────────── */}
-        <section id="performance" style={{ 
-          borderTop: '1px solid rgba(255, 255, 255, 0.1)', 
-          paddingTop: '4rem', 
-          display: 'block', 
-          width: '100%' 
-        }}>
-          
-          <div style={{ marginBottom: '3rem', textAlign: 'left' }}>
-            <span style={{ 
-              fontFamily: 'monospace', 
-              fontSize: '0.75rem', 
-              color: '#6bebff', 
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase'
-            }}>
-              02 / Performance Engine
+        <motion.section
+          id="builds"
+          {...FADE_UP}
+          className="border-t border-white/10 pt-16 space-y-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-brand-primary">
+                01 // Spec-Driven Interactive Build
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
+                Minimalist 2D Traversal Prototype
+              </h2>
+              <p className="max-w-2xl text-sm sm:text-base text-neutral-400">
+                HTML5/JS canvas prototype testing responsive movement physics and elemental traversal boots—governed by a tri-spec markdown architecture to eliminate AI agent context drift.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href="https://play.dcrxz.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-primary/15 border border-brand-primary/40 px-4 py-2 font-mono text-xs font-bold text-brand-primary hover:bg-brand-primary hover:text-brand-background transition"
+              >
+                <Play className="h-3.5 w-3.5" />
+                <span>PLAY LIVE BUILD</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="https://github.com/dcrxz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-neutral-300 hover:border-white/25 hover:text-white transition"
+              >
+                <span>Source</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Bento Grid: Interactive Canvas Preview Placeholder + Tri-Spec Inspector */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Left: Visual Viewport Placeholder */}
+            <div className="lg:col-span-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 font-mono text-xs text-brand-primary">
+                  <Gamepad2 className="h-4 w-4" />
+                  <span>play.dcrxz.com // HTML5 CANVAS</span>
+                </div>
+                <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+                  60 FPS LOCKED
+                </span>
+              </div>
+
+              {/* Clean Architectural Placeholder Viewport */}
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-dashed border-white/15 bg-[#08090C] p-6 flex flex-col items-center justify-center text-center">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(107,235,255,0.08),transparent_70%)]" />
+                <div className="relative z-10 space-y-3 max-w-sm">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-brand-primary/30 bg-brand-primary/10 text-brand-primary">
+                    <Gamepad2 className="h-5 w-5" />
+                  </div>
+                  <p className="font-mono text-xs uppercase tracking-wider text-brand-text">
+                    Canvas Preview Capture Slot
+                  </p>
+                  <p className="text-xs text-neutral-400">
+                    Drop a static screenshot or gameplay sprite sheet at{" "}
+                    <code className="text-brand-primary">/public/images/traversal-preview.png</code>{" "}
+                    or launch the live sandbox directly.
+                  </p>
+                  <a
+                    href="https://play.dcrxz.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-brand-primary hover:underline pt-1"
+                  >
+                    <span>Open interactive build at play.dcrxz.com</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 pt-1 font-mono text-xs">
+                <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3">
+                  <div className="text-neutral-500 text-[11px]">TIMESTEP</div>
+                  <div className="text-brand-text font-bold mt-0.5">1/60s Fixed</div>
+                </div>
+                <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3">
+                  <div className="text-neutral-500 text-[11px]">MECHANICS</div>
+                  <div className="text-brand-secondary font-bold mt-0.5">3 Elemental Boots</div>
+                </div>
+                <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3">
+                  <div className="text-neutral-500 text-[11px]">RUNTIME</div>
+                  <div className="text-brand-accent font-bold mt-0.5">Zero-Dep JS</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Interactive Tri-Spec Governance Explorer */}
+            <div className="lg:col-span-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between space-y-6">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 font-mono text-xs text-brand-accent">
+                  <FileCode2 className="h-4 w-4" />
+                  <span>TRI-SPEC AGENT GOVERNANCE</span>
+                </div>
+                <h3 className="text-xl font-bold text-brand-text">
+                  Preventing AI Hallucinations via Markdown Guardrails
+                </h3>
+                <p className="text-sm text-neutral-400">
+                  Select a spec layer below to inspect how agent execution boundaries are enforced across Git milestones:
+                </p>
+              </div>
+
+              {/* Spec Selector Tabs */}
+              <div className="grid grid-cols-3 gap-2">
+                {TRI_SPECS.map((spec, idx) => (
+                  <button
+                    key={spec.file}
+                    type="button"
+                    onClick={() => setActiveSpec(idx)}
+                    className={`rounded-lg border px-3 py-2.5 text-left font-mono text-xs transition ${
+                      activeSpec === idx
+                        ? "border-brand-primary/60 bg-brand-primary/10 text-brand-text"
+                        : "border-white/10 bg-white/[0.02] text-neutral-400 hover:border-white/20 hover:text-neutral-200"
+                    }`}
+                  >
+                    <div className="font-bold">{spec.file}</div>
+                    <div className="text-[10px] opacity-75 truncate mt-0.5">
+                      {spec.tag}
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Active Spec Detail Card */}
+              <div className="rounded-xl border border-white/10 bg-[#08090C] p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-sm font-bold text-brand-primary">
+                    {TRI_SPECS[activeSpec].file}
+                  </span>
+                  <span
+                    className={`rounded border px-2 py-0.5 font-mono text-[10px] ${TRI_SPECS[activeSpec].accent}`}
+                  >
+                    {TRI_SPECS[activeSpec].tag}
+                  </span>
+                </div>
+                <p className="text-sm text-neutral-300 leading-relaxed">
+                  {TRI_SPECS[activeSpec].summary}
+                </p>
+                <div className="border-t border-white/10 pt-3">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-brand-accent mb-1">
+                    Verification Catch
+                  </div>
+                  <p className="text-xs text-neutral-400 leading-relaxed">
+                    {TRI_SPECS[activeSpec].catchNote}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ──────────────────────────────────────────────────────── */}
+        {/* SECTION 02: ENTERPRISE LEARNING SYSTEMS (SANITIZED)      */}
+        {/* ──────────────────────────────────────────────────────── */}
+        <motion.section
+          id="enterprise"
+          {...FADE_UP}
+          className="border-t border-white/10 pt-16 space-y-10"
+        >
+          <div className="space-y-3">
+            <span className="font-mono text-xs uppercase tracking-widest text-brand-secondary">
+              02 // Enterprise Learning Innovation &amp; Governance
             </span>
-            <h2 style={{ 
-              fontSize: '1.75rem', 
-              fontWeight: 'bold', 
-              color: '#F5F5F5', 
-              letterSpacing: '-0.02em',
-              marginTop: '0.5rem',
-              marginBottom: '0.5rem'
-            }}>
-              Achievements Built for Speed & Conversion
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
+              Systems Upstream of Training Delivery
             </h2>
-            <p style={{ 
-              color: '#a3a3a3', 
-              fontSize: '0.875rem', 
-              maxWidth: '44rem', 
-              lineHeight: '1.6',
-              margin: 0 
-            }}>
-              High-velocity Lead Specialist in Learning Innovation & Technology, merging a technical infrastructure background (BS IT) with behavioral psychology and instructional science to architect scalable digital systems. Instead of treating creative output as an &quot;art project,&quot; my focus is on engineering high-volume, automated workflows that map directly to human behavior and engagement metrics.
+            <p className="max-w-3xl text-sm sm:text-base text-neutral-400 leading-relaxed">
+              Operating at the intersection of learning science, product ownership, IT security, and analytics—converting ambiguous enterprise needs into governed pilots, standardized migrations, and reusable operating models.
             </p>
           </div>
 
-          {/* METRIC PERFORMANCE GRID */}
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: 'row', 
-            flexWrap: 'wrap', 
-            gap: '1.5rem', 
-            width: '100%', 
-            justifyContent: 'space-between' 
-          }}>
-
-            {/* CARD 01: VOLUME ACCELERATION */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ fontFamily: 'monospace', fontSize: '2.5rem', fontWeight: 'bold', color: '#6bebff' }}>
-                  +600%
-                </div>
-                <h3 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1.125rem', margin: 0 }}>
-                  Agile Scale & Volume Acceleration
-                </h3>
-                <p style={{ fontSize: '0.875rem', color: '#a3a3a3', lineHeight: '1.6', margin: 0 }}>
-                  Built automated bot production pipelines that achieved a 600% growth in content variation output, proving structural ability to handle high-volume creative assets without downscaling delivery speed.
-                </p>
-              </div>
-            </div>
-
-            {/* CARD 02: DIRECT-RESPONSE & ROI */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ fontFamily: 'monospace', fontSize: '2.5rem', fontWeight: 'bold', color: '#578cd6' }}>
-                  $35K+
-                </div>
-                <h3 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1.125rem', margin: 0 }}>
-                  Direct-Response & ROI Focus
-                </h3>
-                <p style={{ fontSize: '0.875rem', color: '#a3a3a3', lineHeight: '1.6', margin: 0 }}>
-                  Engineered system integrations that reduced manual operational entry errors by 90% while establishing clear ROI metrics ($35K+ annualized from a single pilot implementation) to prove baseline efficiency gains.
-                </p>
-              </div>
-            </div>
-
-            {/* CARD 03: ELITE EXECUTION */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ fontFamily: 'monospace', fontSize: '2.5rem', fontWeight: 'bold', color: '#f9cefb' }}>
-                  Award
-                </div>
-                <h3 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1.125rem', margin: 0 }}>
-                  Aesthetic & Strategic Range
-                </h3>
-                <p style={{ fontSize: '0.875rem', color: '#a3a3a3', lineHeight: '1.6', margin: 0 }}>
-                  Contributed directly to a Brandon Hall Excellence Award-winning project, proving an ability to balance enterprise execution layers alongside rapid, scrappy agile R&D system testing loops.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ──────────────────────────────────────────────────────── */}
-        {/* SECTION 03: TECHNICAL PROCESS MODULE                     */}
-        {/* ──────────────────────────────────────────────────────── */}
-        <section id="pipeline" style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '4rem', display: 'block', width: '100%' }}>
-          
-          <div style={{ marginBottom: '3rem', textAlign: 'left' }}>
-            <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#f9cefb', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              03 / System Automation
-            </div>
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: '#F5F5F5', letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
-              Automated Campaign Pipelines
-            </h2>
-            <p style={{ fontSize: '0.875rem', color: '#a3a3a3', maxWidth: '36rem', margin: 0, lineHeight: '1.5' }}>
-              Turning target data arrays into complete social media ad configurations in under 10 minutes.
-            </p>
-          </div>
-
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: 'row', 
-            flexWrap: 'wrap', 
-            gap: '1.5rem', 
-            width: '100%', 
-            justifyContent: 'space-between' 
-          }}>
-            
-            {/* CARD 01 */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#6bebff' }} />
-                  <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#6bebff', letterSpacing: '0.1em' }}>01 / INGESTION</span>
-                </div>
-                <h3 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1.125rem', margin: 0 }}>The Grabber Module</h3>
-                <p style={{ fontSize: '0.875rem', color: '#a3a3a3', lineHeight: '1.6', margin: 0 }}>
-                  Python scraping system engineered to automatically extract business parameters and sanitize layout metadata.
-                </p>
-              </div>
-            </div>
-
-            {/* CARD 02 */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#578cd6' }} />
-                  <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#578cd6', letterSpacing: '0.1em' }}>02 / PROCESSING</span>
-                </div>
-                <h3 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1.125rem', margin: 0 }}>The Context Brain</h3>
-                <p style={{ fontSize: '0.875rem', color: '#a3a3a3', lineHeight: '1.6', margin: 0 }}>
-                  Algorithmic evaluation layer running targeted demographic validation and direct-response angle mapping.
-                </p>
-              </div>
-            </div>
-
-            {/* CARD 03 */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#f9cefb' }} />
-                  <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#f9cefb', letterSpacing: '0.1em' }}>03 / COMPILATION</span>
-                </div>
-                <h3 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1.125rem', margin: 0 }}>The Production Factory</h3>
-                <p style={{ fontSize: '0.875rem', color: '#a3a3a3', lineHeight: '1.6', margin: 0 }}>
-                  High-volume generative array outputting clean, synchronized asset variations across cross-platform dimensions.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ──────────────────────────────────────────────────────── */}
-        {/* SECTION 04: CREATIVE STORAGE GRID                        */}
-        {/* ──────────────────────────────────────────────────────── */}
-        <section id="creative" style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '4rem', display: 'block', width: '100%' }}>
-          
-          <div style={{ marginBottom: '3rem', textAlign: 'left' }}>
-            <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#f9cefb', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              04 / VERIFIED DEPLOYMENTS
-            </div>
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: '#F5F5F5', letterSpacing: '-0.02em' }}>
-              High-Volume Creative Vault
-            </h2>
-          </div>
-          
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: 'row', 
-            flexWrap: 'wrap', 
-            gap: '1.5rem', 
-            width: '100%', 
-            justifyContent: 'space-between' 
-          }}>
-            
-            {/* COLUMN 01 */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box' 
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#6bebff' }} />
-                <h4 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1rem', margin: 0 }}>UGC Creative Asset 1</h4>
-              </div>
-              <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#050505', borderRadius: '0.75rem', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.05)', position: 'relative' }}>
-                <video src="/videos/ugc-video-1.mp4" autoPlay muted loop playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <p style={{ fontSize: '0.75rem', color: '#a3a3a3', marginTop: '1rem', lineHeight: '1.4' }}>
-                10-second direct-response landscape video variation loop.
+          {/* 4 Capability Pillar Cards (Sanitized Public-Safe Signals) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="font-mono text-xs text-brand-primary">GOVERNANCE</div>
+              <div className="text-2xl font-bold text-brand-text">17-Artifact SOP</div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Structured documentation, UAT gates, SSO readiness, and BAU handoff playbooks.
               </p>
             </div>
 
-            {/* COLUMN 02 */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box' 
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#578cd6' }} />
-                <h4 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1rem', margin: 0 }}>UGC Creative Asset 2</h4>
-              </div>
-              <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#050505', borderRadius: '0.75rem', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.05)', position: 'relative' }}>
-                <video src="/videos/ugc-video-2.mp4" autoPlay muted loop playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <p style={{ fontSize: '0.75rem', color: '#a3a3a3', marginTop: '1rem', lineHeight: '1.4' }}>
-                Algorithmic format variation structure tracking audience engagement metrics.
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="font-mono text-xs text-brand-secondary">LEARNING SCIENCE</div>
+              <div className="text-2xl font-bold text-brand-text">6Es + AGES</div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Platform evaluation matrices and simulation rubrics anchored in cognitive retention principles.
               </p>
             </div>
 
-            {/* COLUMN 03 */}
-            <div style={{ 
-              flex: '1 1 30%', 
-              minWidth: '280px', 
-              backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '1rem', 
-              padding: '1.5rem', 
-              boxSizing: 'border-box' 
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#f9cefb' }} />
-                <h4 style={{ fontWeight: 'bold', color: '#F5F5F5', fontSize: '1rem', margin: 0 }}>Macro Product Creative</h4>
-              </div>
-              <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#050505', borderRadius: '0.75rem', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.05)', position: 'relative' }}>
-                <video src="/videos/product-focus.mp4" autoPlay muted loop playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <p style={{ fontSize: '0.75rem', color: '#a3a3a3', marginTop: '1rem', lineHeight: '1.4' }}>
-                Hyper-focused product frame variations mapped straight to user conversion arrays.
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="font-mono text-xs text-brand-accent">PILOT RIGOR</div>
+              <div className="text-2xl font-bold text-brand-text">Scale / Iterate / Stop</div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Controlled cohorts separating promising vendor demos from production readiness.
               </p>
             </div>
 
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="font-mono text-xs text-emerald-400">RECOGNITION</div>
+              <div className="text-2xl font-bold text-brand-text">Bronze Industry Award</div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Led learning-platform integration for a cross-functional generative-AI learning solution.
+              </p>
+            </div>
           </div>
-        </section>
+
+          {/* Interactive Sanitized Case Study Explorer */}
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+              {ENTERPRISE_DOMAINS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveDomain(idx)}
+                  className={`rounded-lg px-3.5 py-2 font-mono text-xs transition ${
+                    activeDomain === idx
+                      ? "bg-brand-primary text-brand-background font-bold"
+                      : "border border-white/10 bg-white/[0.02] text-neutral-300 hover:border-white/25"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-7 space-y-4">
+                <h3 className="text-xl font-bold text-brand-text">
+                  {ENTERPRISE_DOMAINS[activeDomain].headline}
+                </h3>
+
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <span className="font-mono text-xs uppercase text-neutral-500">
+                      Context &amp; Friction
+                    </span>
+                    <p className="text-neutral-300 mt-1">
+                      {ENTERPRISE_DOMAINS[activeDomain].problem}
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="font-mono text-xs uppercase text-neutral-500">
+                      Systems Execution
+                    </span>
+                    <p className="text-neutral-300 mt-1">
+                      {ENTERPRISE_DOMAINS[activeDomain].execution}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-brand-primary/20 bg-brand-primary/[0.04] p-4">
+                    <span className="font-mono text-xs uppercase text-brand-primary">
+                      Verified Outcome
+                    </span>
+                    <p className="text-neutral-200 mt-1">
+                      {ENTERPRISE_DOMAINS[activeDomain].outcome}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Representative Artifact Card */}
+              <div className="lg:col-span-5 rounded-xl border border-white/10 bg-[#08090C] p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-wider text-brand-accent">
+                    Reusable Artifacts Left Behind
+                  </span>
+                  <Layers className="h-4 w-4 text-brand-accent" />
+                </div>
+
+                <ul className="space-y-2.5">
+                  {ENTERPRISE_DOMAINS[activeDomain].artifacts.map((artifact) => (
+                    <li
+                      key={artifact}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-primary mt-0.5" />
+                      <span>{artifact}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="border-t border-dashed border-white/10 pt-3 font-mono text-[11px] text-neutral-500">
+                  Redacted architecture diagram placeholder — representative specimen ready for live walkthroughs.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Human Judgment Log: "What AI Got Wrong" */}
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-wider text-brand-accent">
+                  Skeptical Verification Log
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-brand-text mt-1">
+                  What AI Got Wrong — And How Human Verification Caught It
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-neutral-400">
+                4 Audited Failure Modes
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {AI_AUDIT_LOG.map((entry, idx) => (
+                <button
+                  key={entry.area}
+                  type="button"
+                  onClick={() => setActiveAudit(idx)}
+                  className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+                    activeAudit === idx
+                      ? "border-brand-accent/60 bg-brand-accent/15 text-brand-text font-bold"
+                      : "border-white/10 bg-white/[0.02] text-neutral-400 hover:text-neutral-200"
+                  }`}
+                >
+                  {entry.area}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="rounded-xl border border-white/10 bg-[#08090C] p-4 space-y-1.5">
+                <div className="font-mono text-[11px] text-neutral-400">
+                  01 // PLAUSIBLE AI OUTPUT
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-300">
+                  {AI_AUDIT_LOG[activeAudit].plausible}
+                </p>
+              </div>
+              <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.04] p-4 space-y-1.5">
+                <div className="font-mono text-[11px] text-rose-300">
+                  02 // CRITICAL DEFECT CAUGHT
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-200">
+                  {AI_AUDIT_LOG[activeAudit].defect}
+                </p>
+              </div>
+              <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.04] p-4 space-y-1.5">
+                <div className="font-mono text-[11px] text-emerald-300">
+                  03 // ENGINEERING &amp; SPEC FIX
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-200">
+                  {AI_AUDIT_LOG[activeAudit].fix}
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.section>
 
         {/* ──────────────────────────────────────────────────────── */}
-        {/* SECTION 05: METRICS SPECTROMETER DATA GRID               */}
+        {/* SECTION 03: SELF-HOSTED AI & OBSERVABILITY STACK         */}
         {/* ──────────────────────────────────────────────────────── */}
-        <section id="metrics" className="border-t border-white/10 pt-16 space-y-12">
-          
+        <motion.section
+          id="infrastructure"
+          {...FADE_UP}
+          className="border-t border-white/10 pt-16 space-y-8"
+        >
           <div className="space-y-2">
-            <span className="text-xs font-mono text-[#f9cefb] tracking-widest uppercase">05 / Infrastructure Analytics</span>
-            <h2 className="text-3xl font-bold tracking-tight text-white">Verified Performance Matrices</h2>
+            <span className="font-mono text-xs uppercase tracking-widest text-brand-primary">
+              03 // Sovereign Local Infrastructure
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
+              Self-Hosted AI &amp; Observability Stack
+            </h2>
+            <p className="max-w-3xl text-sm sm:text-base text-neutral-400">
+              Containerized Linux home-lab engineered to run local open-source LLMs, trace prompt latency spans, and orchestrate autonomous workflows with zero third-party data leakage.
+            </p>
           </div>
 
-          <div className="overflow-x-auto border border-white/10 rounded-xl bg-neutral-900/10">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="border-b border-white/10 bg-neutral-900/50 text-neutral-400 font-mono">
-                  <th className="p-4 font-bold text-[#6bebff]">System Parameter</th>
-                  <th className="p-4 font-bold">Baseline Process</th>
-                  <th className="p-4 font-bold text-[#f9cefb]">Automated Target</th>
-                  <th className="p-4 font-bold">Net Variance</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10 text-neutral-300 font-mono">
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-4 font-bold text-white">Ad Content Variation Volume</td>
-                  <td className="p-4">Manual Custom Builds</td>
-                  <td className="p-4 text-[#f9cefb]">Synchronized Bot Arrays</td>
-                  <td className="p-4 text-[#6bebff] font-bold">+600% Acceleration</td>
-                </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-4 font-bold text-white">Data Ingestion Operational Errors</td>
-                  <td className="p-4">Standard Manual Entry</td>
-                  <td className="p-4 text-[#f9cefb]">Algorithmic Ingestion Layer</td>
-                  <td className="p-4 text-emerald-400 font-bold">-90% Mitigation</td>
-                </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-4 font-bold text-white">Annual Operational ROI</td>
-                  <td className="p-4">Segmented Legacy Systems</td>
-                  <td className="p-4 text-[#f9cefb]">Unified Automation Matrix</td>
-                  <td className="p-4 text-[#6bebff] font-bold">+$35K Secure Savings</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-        </section>
-
-        {/* ──────────────────────────────────────────────────────── */}
-        {/* SECTION 06: SYSTEM FOOTER MODULE (CENTERED 2-COLUMN)     */}
-        {/* ──────────────────────────────────────────────────────── */}
-        <footer id="contact" style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '4rem', paddingBottom: '4rem', display: 'block', width: '100%' }}>
-          
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: 'row', 
-            flexWrap: 'wrap', 
-            gap: '3rem',
-            width: '100%', 
-            maxWidth: '1200px',
-            margin: '0 auto',
-            justifyContent: 'center',
-            alignItems: 'center'
-          }}>
-            
-            {/* LEFT COLUMN: TEXT & ACTIONS */}
-            <div style={{ 
-              flex: '1 1 55%', 
-              minWidth: '300px', 
-              maxWidth: '600px',
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.5rem'
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: '#F5F5F5', letterSpacing: '-0.02em', margin: 0 }}>
-                  Let&apos;s Build the Machine
-                </h2>
-                <p style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#a3a3a3', margin: 0 }}>
-                  Initialize automated matrix pipelines and strategic creative frameworks.
-                </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-3 hover:border-brand-primary/40 transition">
+              <div className="flex items-center justify-between text-brand-primary">
+                <ShieldCheck className="h-5 w-5" />
+                <span className="font-mono text-[11px]">LAYER 01</span>
               </div>
-
-              {/* INTERACTION BUTTON MATRIX */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-                <a href="mailto:dcrxz@pm.me" style={{ 
-                  backgroundColor: '#6bebff', 
-                  color: '#050505', 
-                  padding: '0.75rem 1.5rem', 
-                  borderRadius: '0.5rem', 
-                  fontWeight: 'bold', 
-                  textDecoration: 'none', 
-                  fontSize: '0.75rem', 
-                  fontFamily: 'monospace',
-                  display: 'inline-block'
-                }}>
-                  EXECUTE MAIL_ROUTING
-                </a>
-                
-                <a href="https://dcrxz.github.io/portfolio/Darwin_Cruz_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{ 
-                  backgroundColor: 'rgba(245, 245, 245, 0.03)', 
-                  border: '1px solid rgba(255,255,255,0.1)', 
-                  color: '#d4d4d4', 
-                  padding: '0.75rem 1.5rem', 
-                  borderRadius: '0.5rem', 
-                  fontWeight: 'bold', 
-                  textDecoration: 'none', 
-                  fontSize: '0.75rem', 
-                  fontFamily: 'monospace',
-                  display: 'inline-block'
-                }}>
-                  PULL RESUME_MANIFEST
-                </a>
-              </div>
-
-              <p style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#525252', marginTop: '1.5rem', margin: 0 }}>
-                © 2026 Darwin Ernest Cruz | Portfolio v1.0
+              <h3 className="font-bold text-base text-brand-text">
+                Caddy + Tailscale Mesh
+              </h3>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Automated TLS/SSL reverse proxy paired with encrypted zero-trust mesh networking—no public port exposure.
               </p>
             </div>
 
-            {/* RIGHT COLUMN: PROFILE IMAGE */}
-            <div style={{ 
-              flex: '1 1 35%', 
-              minWidth: '280px', 
-              maxWidth: '320px',
-              aspectRatio: '1/1', 
-              backgroundColor: 'rgba(245, 245, 245, 0.02)', 
-              border: '1px solid rgba(255,255,255,0.05)', 
-              borderRadius: '0.75rem', 
-              overflow: 'hidden', 
-              position: 'relative',
-              boxSizing: 'border-box'
-            }}>
-              <img 
-                src="/images/profile-image.jpg" 
-                alt="Darwin Ernest Cruz Portrait" 
-                style={{ 
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%', 
-                  height: '100%', 
-                  objectFit: 'cover',
-                  filter: 'grayscale(100%) brightness(95%)'
-                }} 
-              />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-3 hover:border-brand-secondary/40 transition">
+              <div className="flex items-center justify-between text-brand-secondary">
+                <Cpu className="h-5 w-5" />
+                <span className="font-mono text-[11px]">LAYER 02</span>
+              </div>
+              <h3 className="font-bold text-base text-brand-text">
+                Ollama + Open WebUI
+              </h3>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                On-premise open-weight LLM inference for local context testing, code assistance, and cost-controlled execution.
+              </p>
             </div>
 
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-3 hover:border-brand-accent/40 transition">
+              <div className="flex items-center justify-between text-brand-accent">
+                <Terminal className="h-5 w-5" />
+                <span className="font-mono text-[11px]">LAYER 03</span>
+              </div>
+              <h3 className="font-bold text-base text-brand-text">
+                Langfuse Tracing
+              </h3>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Granular prompt execution spans, token accounting, latency bottleneck inspection, and regression scoring.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-3 hover:border-emerald-400/40 transition">
+              <div className="flex items-center justify-between text-emerald-400">
+                <Server className="h-5 w-5" />
+                <span className="font-mono text-[11px]">LAYER 04</span>
+              </div>
+              <h3 className="font-bold text-base text-brand-text">
+                n8n Workflow Engine
+              </h3>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Event-driven agent pipelines, webhook connectors, scheduled jobs, and error-handled automation loops.
+              </p>
+            </div>
+          </div>
+
+          {/* Topology Placeholder Strip */}
+          <div className="rounded-xl border border-dashed border-white/15 bg-[#08090C] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-neutral-400">
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="h-4 w-4 text-brand-primary shrink-0" />
+              <span>
+                TOPOLOGY PLACEHOLDER: Add containerized architecture diagram at{" "}
+                <code className="text-brand-primary">/public/images/ai-stack-topology.png</code>
+              </span>
+            </div>
+            <span className="text-neutral-500">Docker Compose // Linux</span>
+          </div>
+        </motion.section>
+
+        {/* ──────────────────────────────────────────────────────── */}
+        {/* SECTION 04: INNER PEACE STATION (AI AUDIO PIPELINE)      */}
+        {/* ──────────────────────────────────────────────────────── */}
+        <motion.section
+          id="audio"
+          {...FADE_UP}
+          className="border-t border-white/10 pt-16 space-y-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-brand-accent">
+                04 // Automated Multimedia Pipeline
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
+                Inner Peace Station
+              </h2>
+              <p className="max-w-2xl text-sm sm:text-base text-neutral-400">
+                Affirmation-driven electronic and reggae production workflow merging structured LLM lyric scripting, generative audio rendering, and automated mastering/metadata packaging.
+              </p>
+            </div>
+
+            <a
+              href="https://www.youtube.com/@dcrxz001"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-brand-accent/40 bg-brand-accent/10 px-4 py-2 font-mono text-xs font-bold text-brand-accent hover:bg-brand-accent hover:text-brand-background transition shrink-0"
+            >
+              <Music className="h-3.5 w-3.5" />
+              <span>LISTEN ON YOUTUBE</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-3">
+              <span className="font-mono text-xs text-brand-primary">
+                STAGE 01 // LYRIC &amp; CADENCE SPEC
+              </span>
+              <h3 className="font-bold text-lg text-brand-text">
+                Structured Prompt Templates
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Parameterized affirmation themes, rhythmic cadence constraints, and reggae-dubstep fusion tags engineered for consistent generative audio rendering.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-3">
+              <span className="font-mono text-xs text-brand-secondary">
+                STAGE 02 // INGESTION &amp; MASTERING
+              </span>
+              <h3 className="font-bold text-lg text-brand-text">
+                yt-dlp + FFmpeg (-14 LUFS)
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Automated asset extraction, lossless transcoding, channel balancing, and loudness normalization to -14 LUFS streaming standards.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-3">
+              <span className="font-mono text-xs text-brand-accent">
+                STAGE 03 // CATALOGUE PACKAGING
+              </span>
+              <h3 className="font-bold text-lg text-brand-text">
+                MusicBrainz Picard Tagging
+              </h3>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                Systematic ID3 metadata injection, genre taxonomy indexing, and archival release organization across offline playback libraries.
+              </p>
+            </div>
+          </div>
+
+          {/* Audio Embed / Cover Art Placeholder */}
+          <div className="rounded-xl border border-dashed border-white/15 bg-[#08090C] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="font-mono text-xs text-brand-accent">
+                AUDIO SHOWCASE PLACEHOLDER
+              </div>
+              <p className="text-xs text-neutral-400">
+                Embed a featured YouTube release or drop a mastered WAV/OGG preview snippet in{" "}
+                <code className="text-brand-primary">/public/audio/</code> when ready.
+              </p>
+            </div>
+            <a
+              href="https://www.youtube.com/@dcrxz001"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-brand-primary hover:underline shrink-0"
+            >
+              youtube.com/@dcrxz001 →
+            </a>
+          </div>
+        </motion.section>
+
+        {/* ──────────────────────────────────────────────────────── */}
+        {/* SECTION 05: ENDURANCE TELEMETRY & SOMETHING FUN          */}
+        {/* ──────────────────────────────────────────────────────── */}
+        <motion.section
+          id="endurance"
+          {...FADE_UP}
+          className="border-t border-white/10 pt-16 space-y-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-brand-primary">
+                05 // Systems Beyond the Screen
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
+                Endurance Telemetry &amp; 80/20 Discipline
+              </h2>
+              <p className="max-w-2xl text-sm sm:text-base text-neutral-400">
+                Sustainable systems beat short bursts of intensity. The same structured tracking, pacing discipline, and recovery loops that govern enterprise delivery power my endurance training.
+              </p>
+            </div>
+
+            <a
+              href="https://strava.app.link/3e5EXW1MT7b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-orange-500/40 bg-orange-500/10 px-4 py-2 font-mono text-xs font-bold text-orange-300 hover:bg-orange-500 hover:text-brand-background transition shrink-0"
+            >
+              <Activity className="h-3.5 w-3.5" />
+              <span>STRAVA TRAINING LOG</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-xs text-brand-primary">
+                <span>MARATHON</span>
+                <Trophy className="h-3.5 w-3.5" />
+              </div>
+              <div className="text-xl font-bold text-brand-text">42.2 km</div>
+              <div className="text-xs font-medium text-neutral-300">
+                Standard Chartered Hanoi Marathon
+              </div>
+              <p className="text-xs text-neutral-500">
+                18-week polarized 80/20 block periodization and aerobic threshold pacing.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-xs text-brand-secondary">
+                <span>HALF MARATHON PR</span>
+                <Trophy className="h-3.5 w-3.5" />
+              </div>
+              <div className="text-xl font-bold text-brand-text">1:44:30</div>
+              <div className="text-xs font-medium text-neutral-300">
+                National MILO Marathon Qualifier
+              </div>
+              <p className="text-xs text-neutral-500">
+                Hit regional championship qualifying standard through lactate threshold splits.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-xs text-brand-accent">
+                <span>TRAIL ULTRA</span>
+                <Trophy className="h-3.5 w-3.5" />
+              </div>
+              <div className="text-xl font-bold text-brand-text">34 km (5 Loops)</div>
+              <div className="text-xs font-medium text-neutral-300">
+                Backyard Ultra Trail Race
+              </div>
+              <p className="text-xs text-neutral-500">
+                Hourly loop elimination format testing systematic glycogen fueling and grit.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-xs text-emerald-400">
+                <span>MULTI-SPORT</span>
+                <Trophy className="h-3.5 w-3.5" />
+              </div>
+              <div className="text-xl font-bold text-brand-text">117-Hr Build</div>
+              <div className="text-xs font-medium text-neutral-300">
+                Tabuelan Triathlon Finisher
+              </div>
+              <p className="text-xs text-neutral-500">
+                16-week swim-bike-run conditioning protocol balanced alongside full-time product work.
+              </p>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ──────────────────────────────────────────────────────── */}
+        {/* SECTION 06: FOOTER & DIRECT ROUTING                      */}
+        {/* ──────────────────────────────────────────────────────── */}
+        <footer
+          id="contact"
+          className="border-t border-white/10 pt-16 pb-8"
+        >
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-8 space-y-5">
+              <span className="font-mono text-xs uppercase tracking-widest text-brand-primary">
+                06 // Direct Connection
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
+                Let&apos;s turn complex problems into dependable systems.
+              </h2>
+              <p className="max-w-xl text-sm text-neutral-400 leading-relaxed">
+                Open to conversations on AI product orchestration, learning-technology architecture, and governed pilot design.
+              </p>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href="mailto:dcrxz@pm.me"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 font-mono text-xs font-bold text-brand-background hover:brightness-110 transition"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>EMAIL: dcrxz@pm.me</span>
+                </a>
+
+                <a
+                  href="/Darwin_Cruz_Resume.pdf"
+                  download
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-2.5 font-mono text-xs font-bold text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition"
+                >
+                  <Download className="h-4 w-4 text-brand-primary" />
+                  <span>DOWNLOAD RESUME PDF</span>
+                </a>
+
+                <a
+                  href="https://github.com/dcrxz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-4 py-2.5 font-mono text-xs text-neutral-300 hover:border-white/25 hover:text-white transition"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/cruzde/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-4 py-2.5 font-mono text-xs text-neutral-300 hover:border-white/25 hover:text-white transition"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              <p className="font-mono text-xs text-neutral-500 pt-2">
+                © 2026 Darwin Ernest Cruz · Built with Next.js &amp; Tailwind CSS · Deployed on Cloudflare Pages
+              </p>
+            </div>
+
+            <div className="md:col-span-4 flex justify-start md:justify-end">
+              <div className="relative aspect-square w-56 sm:w-64 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+                <img
+                  src="/images/profile-image.jpg"
+                  alt="Darwin Ernest Cruz"
+                  className="h-full w-full object-cover grayscale brightness-95"
+                />
+              </div>
+            </div>
           </div>
         </footer>
-
       </main>
     </div>
   );
