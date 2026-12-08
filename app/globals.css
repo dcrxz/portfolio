@@ -1,10 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.ts";
 
-/* ──────────────────────────────────────────────────────── */
-/* UNIVERSAL BRAND CONFIGURATION VARIABLES                  */
-/* ──────────────────────────────────────────────────────── */
 :root {
   --color-brand-text: #F5F5F5;
   --color-brand-background: #050505;
@@ -13,17 +9,20 @@
   --color-brand-accent: #f9cefb;
 }
 
-/* Force absolute fallback rules to guarantee execution on static hosting */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #050505 !important;
-  color: #F5F5F5 !important;
+  background-color: #050505;
+  color: #F5F5F5;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
-  margin: 0; /* Ensures no default browser gaps at screen edges */
+  margin: 0;
 }
 
-/* High-end Film Grain Terminal Texture Overlay */
+/* Subtle Film Grain Overlay */
 body::before {
   content: '';
   position: fixed;
@@ -31,6 +30,5 @@ body::before {
   pointer-events: none;
   z-index: 9999;
   opacity: 0.025;
-  /* Fixed: Fully URL-encoded SVG parameters to prevent production compiler asset crashes */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
