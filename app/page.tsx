@@ -8,7 +8,6 @@ import {
   Cpu,
   Download,
   FileCode2,
-  Gamepad2,
   GitBranch,
   Layers,
   Mail,
@@ -17,12 +16,18 @@ import {
   Play,
   Server,
   ShieldCheck,
-  Sparkles,
   Terminal,
-  Trophy,
   Activity,
   X,
 } from "lucide-react";
+import HeroSpotlight from "../components/visuals/HeroSpotlight";
+import TraversalMiniCanvas from "../components/visuals/TraversalMiniCanvas";
+import EnterpriseArchitectureSvg, {
+  type EnterpriseDomainId,
+} from "../components/visuals/EnterpriseArchitectureSvg";
+import AiStackTopology from "../components/visuals/AiStackTopology";
+import InnerPeacePlayer from "../components/visuals/InnerPeacePlayer";
+import EnduranceTelemetry from "../components/visuals/EnduranceTelemetry";
 
 const NAV_LINKS = [
   { href: "#builds", label: "01.Builds" },
@@ -70,7 +75,15 @@ const TRI_SPECS = [
   },
 ];
 
-const ENTERPRISE_DOMAINS = [
+const ENTERPRISE_DOMAINS: Array<{
+  id: EnterpriseDomainId;
+  label: string;
+  headline: string;
+  problem: string;
+  execution: string;
+  artifacts: string[];
+  outcome: string;
+}> = [
   {
     id: "migration",
     label: "01 // Platform Migration & Governance",
@@ -195,8 +208,8 @@ export default function Portfolio() {
 
           <div className="flex items-center gap-2">
             <a
-              href="/Darwin_Cruz_Resume.pdf"
-              download
+              href="/Darwin_Ernest_Cruz_Resume_DEC%202026.pdf"
+              download="Darwin_Ernest_Cruz_Resume_DEC_2026.pdf"
               className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-bold text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition-colors"
             >
               <Download className="h-3.5 w-3.5 text-brand-primary" />
@@ -246,7 +259,7 @@ export default function Portfolio() {
         {/* ──────────────────────────────────────────────────────── */}
         {/* HERO: 50/50 HYBRID POSITIONING                           */}
         {/* ──────────────────────────────────────────────────────── */}
-        <section id="overview" className="pt-8 pb-6">
+        <HeroSpotlight>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -271,15 +284,15 @@ export default function Portfolio() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="mailto:dcrxz@pm.me"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 font-mono text-xs font-bold text-brand-background hover:brightness-110 transition"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-5 py-2.5 font-sans text-sm font-medium text-brand-text hover:border-brand-primary/60 hover:text-brand-primary transition"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-brand-primary" />
                 <span>dcrxz@pm.me</span>
               </a>
 
               <a
-                href="/Darwin_Cruz_Resume.pdf"
-                download
+                href="/Darwin_Ernest_Cruz_Resume_DEC%202026.pdf"
+                download="Darwin_Ernest_Cruz_Resume_DEC_2026.pdf"
                 className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-5 py-2.5 font-mono text-xs font-bold text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition"
               >
                 <Download className="h-4 w-4 text-brand-primary" />
@@ -298,7 +311,7 @@ export default function Portfolio() {
               </a>
             </div>
           </motion.div>
-        </section>
+        </HeroSpotlight>
 
         {/* ──────────────────────────────────────────────────────── */}
         {/* SECTION 01: MINIMALIST 2D TRAVERSAL PROTOTYPE (SPOTLIGHT)*/}
@@ -344,62 +357,10 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* Bento Grid: Interactive Canvas Preview Placeholder + Tri-Spec Inspector */}
+          {/* Bento Grid: Interactive 2D Traversal Mini-Canvas + Tri-Spec Inspector */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Left: Visual Viewport Placeholder */}
-            <div className="lg:col-span-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 font-mono text-xs text-brand-primary">
-                  <Gamepad2 className="h-4 w-4" />
-                  <span>play.dcrxz.com // HTML5 CANVAS</span>
-                </div>
-                <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
-                  60 FPS LOCKED
-                </span>
-              </div>
-
-              {/* Clean Architectural Placeholder Viewport */}
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-dashed border-white/15 bg-[#08090C] p-6 flex flex-col items-center justify-center text-center">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(107,235,255,0.08),transparent_70%)]" />
-                <div className="relative z-10 space-y-3 max-w-sm">
-                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-brand-primary/30 bg-brand-primary/10 text-brand-primary">
-                    <Gamepad2 className="h-5 w-5" />
-                  </div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-brand-text">
-                    Canvas Preview Capture Slot
-                  </p>
-                  <p className="text-xs text-neutral-400">
-                    Drop a static screenshot or gameplay sprite sheet at{" "}
-                    <code className="text-brand-primary">/public/images/traversal-preview.png</code>{" "}
-                    or launch the live sandbox directly.
-                  </p>
-                  <a
-                    href="https://play.dcrxz.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-brand-primary hover:underline pt-1"
-                  >
-                    <span>Open interactive build at play.dcrxz.com</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 pt-1 font-mono text-xs">
-                <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3">
-                  <div className="text-neutral-500 text-[11px]">TIMESTEP</div>
-                  <div className="text-brand-text font-bold mt-0.5">1/60s Fixed</div>
-                </div>
-                <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3">
-                  <div className="text-neutral-500 text-[11px]">MECHANICS</div>
-                  <div className="text-brand-secondary font-bold mt-0.5">3 Elemental Boots</div>
-                </div>
-                <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3">
-                  <div className="text-neutral-500 text-[11px]">RUNTIME</div>
-                  <div className="text-brand-accent font-bold mt-0.5">Zero-Dep JS</div>
-                </div>
-              </div>
-            </div>
+            {/* Left: Playable 60 FPS Fixed-Timestep Sandbox */}
+            <TraversalMiniCanvas />
 
             {/* Right: Interactive Tri-Spec Governance Explorer */}
             <div className="lg:col-span-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between space-y-6">
@@ -596,9 +557,9 @@ export default function Portfolio() {
                   ))}
                 </ul>
 
-                <div className="border-t border-dashed border-white/10 pt-3 font-mono text-[11px] text-neutral-500">
-                  Redacted architecture diagram placeholder — representative specimen ready for live walkthroughs.
-                </div>
+                <EnterpriseArchitectureSvg
+                  domainId={ENTERPRISE_DOMAINS[activeDomain].id}
+                />
               </div>
             </div>
           </div>
@@ -739,17 +700,8 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* Topology Placeholder Strip */}
-          <div className="rounded-xl border border-dashed border-white/15 bg-[#08090C] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-neutral-400">
-            <div className="flex items-center gap-2.5">
-              <Sparkles className="h-4 w-4 text-brand-primary shrink-0" />
-              <span>
-                TOPOLOGY PLACEHOLDER: Add containerized architecture diagram at{" "}
-                <code className="text-brand-primary">/public/images/ai-stack-topology.png</code>
-              </span>
-            </div>
-            <span className="text-neutral-500">Docker Compose // Linux</span>
-          </div>
+          {/* Interactive Animated AI Stack Topology */}
+          <AiStackTopology />
         </motion.section>
 
         {/* ──────────────────────────────────────────────────────── */}
@@ -823,26 +775,8 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* Audio Embed / Cover Art Placeholder */}
-          <div className="rounded-xl border border-dashed border-white/15 bg-[#08090C] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="font-mono text-xs text-brand-accent">
-                AUDIO SHOWCASE PLACEHOLDER
-              </div>
-              <p className="text-xs text-neutral-400">
-                Embed a featured YouTube release or drop a mastered WAV/OGG preview snippet in{" "}
-                <code className="text-brand-primary">/public/audio/</code> when ready.
-              </p>
-            </div>
-            <a
-              href="https://www.youtube.com/@dcrxz001"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-brand-primary hover:underline shrink-0"
-            >
-              youtube.com/@dcrxz001 →
-            </a>
-          </div>
+          {/* Privacy-Enhanced YouTube Facade / Player */}
+          <InnerPeacePlayer />
         </motion.section>
 
         {/* ──────────────────────────────────────────────────────── */}
@@ -878,63 +812,7 @@ export default function Portfolio() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs text-brand-primary">
-                <span>MARATHON</span>
-                <Trophy className="h-3.5 w-3.5" />
-              </div>
-              <div className="text-xl font-bold text-brand-text">42.2 km</div>
-              <div className="text-xs font-medium text-neutral-300">
-                Standard Chartered Hanoi Marathon
-              </div>
-              <p className="text-xs text-neutral-500">
-                18-week polarized 80/20 block periodization and aerobic threshold pacing.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs text-brand-secondary">
-                <span>HALF MARATHON PR</span>
-                <Trophy className="h-3.5 w-3.5" />
-              </div>
-              <div className="text-xl font-bold text-brand-text">1:44:30</div>
-              <div className="text-xs font-medium text-neutral-300">
-                National MILO Marathon Qualifier
-              </div>
-              <p className="text-xs text-neutral-500">
-                Hit regional championship qualifying standard through lactate threshold splits.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs text-brand-accent">
-                <span>TRAIL ULTRA</span>
-                <Trophy className="h-3.5 w-3.5" />
-              </div>
-              <div className="text-xl font-bold text-brand-text">34 km (5 Loops)</div>
-              <div className="text-xs font-medium text-neutral-300">
-                Backyard Ultra Trail Race
-              </div>
-              <p className="text-xs text-neutral-500">
-                Hourly loop elimination format testing systematic glycogen fueling and grit.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs text-emerald-400">
-                <span>MULTI-SPORT</span>
-                <Trophy className="h-3.5 w-3.5" />
-              </div>
-              <div className="text-xl font-bold text-brand-text">117-Hr Build</div>
-              <div className="text-xs font-medium text-neutral-300">
-                Tabuelan Triathlon Finisher
-              </div>
-              <p className="text-xs text-neutral-500">
-                16-week swim-bike-run conditioning protocol balanced alongside full-time product work.
-              </p>
-            </div>
-          </div>
+          <EnduranceTelemetry />
         </motion.section>
 
         {/* ──────────────────────────────────────────────────────── */}
@@ -959,15 +837,15 @@ export default function Portfolio() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href="mailto:dcrxz@pm.me"
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 font-mono text-xs font-bold text-brand-background hover:brightness-110 transition"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-5 py-2.5 font-sans text-sm font-medium text-brand-text hover:border-brand-primary/60 hover:text-brand-primary transition"
                 >
-                  <Mail className="h-4 w-4" />
-                  <span>EMAIL: dcrxz@pm.me</span>
+                  <Mail className="h-4 w-4 text-brand-primary" />
+                  <span>dcrxz@pm.me</span>
                 </a>
 
                 <a
-                  href="/Darwin_Cruz_Resume.pdf"
-                  download
+                  href="/Darwin_Ernest_Cruz_Resume_DEC%202026.pdf"
+                  download="Darwin_Ernest_Cruz_Resume_DEC_2026.pdf"
                   className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-2.5 font-mono text-xs font-bold text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition"
                 >
                   <Download className="h-4 w-4 text-brand-primary" />
