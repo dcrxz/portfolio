@@ -2,57 +2,35 @@
 @config "../tailwind.config.ts";
 
 :root {
-  --color-brand-text: #F5F5F5;
-  --color-brand-background: #050505;
-  --color-brand-primary: #6bebff;
-  --color-brand-secondary: #578cd6;
-  --color-brand-accent: #f9cefb;
+  /* Mobbin Editorial Gallery-Light Tokens */
+  --color-brand-background: #FFFFFF;
+  --color-brand-surface: #F8F9FA;
+  --color-brand-border: #E5E7EB;
+  --color-brand-text: #111111;
+  --color-brand-muted: #52525B;
+  --color-brand-primary: #2563EB;
+  --color-brand-primary-tint: #EFF6FF;
+  --color-brand-secondary: #1D4ED8;
+  --color-brand-accent: #111111;
 
-  /* Semantic Diagram & Surface Tokens (Night Default) */
-  --svg-text: #F5F5F5;
-  --svg-subtext: rgba(255, 255, 255, 0.55);
-  --svg-muted: rgba(255, 255, 255, 0.40);
-  --svg-node-bg: rgba(255, 255, 255, 0.03);
-  --svg-node-active-bg: rgba(107, 235, 255, 0.12);
-  --svg-node-solid-bg: #0C0E14;
-  --svg-node-solid-active: #102029;
-  --svg-node-border: rgba(255, 255, 255, 0.16);
-  --svg-line: rgba(255, 255, 255, 0.12);
-  --svg-primary: #6bebff;
-  --svg-secondary: #578cd6;
-  --svg-accent: #f9cefb;
-  --svg-emerald: #34d399;
-  --svg-rose: #fb7185;
-  --hero-grid: rgba(255, 255, 255, 0.03);
-  --hero-spot: rgba(107, 235, 255, 0.10);
-  --hero-spot-mid: rgba(87, 140, 214, 0.03);
-}
-
-html[data-theme="light"] {
-  --color-brand-text: #111827;
-  --color-brand-background: #FAFAFA;
-  --color-brand-primary: #0284C7;
-  --color-brand-secondary: #0891B2;
-  --color-brand-accent: #7E22CE;
-
-  /* Semantic Diagram & Surface Tokens (Day Mode) */
-  --svg-text: #111827;
-  --svg-subtext: #4B5563;
-  --svg-muted: #6B7280;
+  /* Semantic Diagram & Surface Tokens (Light Gallery Default) */
+  --svg-text: #111111;
+  --svg-subtext: #52525B;
+  --svg-muted: #71717A;
   --svg-node-bg: #FFFFFF;
-  --svg-node-active-bg: rgba(2, 132, 199, 0.10);
+  --svg-node-active-bg: #EFF6FF;
   --svg-node-solid-bg: #FFFFFF;
-  --svg-node-solid-active: #EFF8FF;
-  --svg-node-border: rgba(17, 24, 39, 0.16);
-  --svg-line: rgba(17, 24, 39, 0.15);
-  --svg-primary: #0284C7;
-  --svg-secondary: #0891B2;
-  --svg-accent: #7E22CE;
+  --svg-node-solid-active: #EFF6FF;
+  --svg-node-border: #E5E7EB;
+  --svg-line: #D4D4D8;
+  --svg-primary: #2563EB;
+  --svg-secondary: #111111;
+  --svg-accent: #2563EB;
   --svg-emerald: #059669;
   --svg-rose: #E11D48;
-  --hero-grid: rgba(17, 24, 39, 0.045);
-  --hero-spot: rgba(2, 132, 199, 0.11);
-  --hero-spot-mid: rgba(8, 145, 178, 0.03);
+  --hero-grid: rgba(17, 17, 17, 0.045);
+  --hero-spot: rgba(37, 99, 235, 0.08);
+  --hero-spot-mid: rgba(37, 99, 235, 0.025);
 }
 
 html {
@@ -66,126 +44,69 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   margin: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Subtle Film Grain Overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+/* Mobbin Horizontal Screen-Rail Marquee */
+@keyframes mobbin-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-html[data-theme="light"] body::before {
-  opacity: 0.015;
+.mobbin-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mobbin-marquee 42s linear infinite;
+  will-change: transform;
 }
 
-/* Day Mode High-Contrast Surface & Token Mapping */
-html[data-theme="light"] .bg-brand-background {
-  background-color: #FAFAFA;
+.mobbin-marquee-viewport:hover .mobbin-marquee-track,
+.mobbin-marquee-viewport:focus-within .mobbin-marquee-track {
+  animation-play-state: paused;
 }
-html[data-theme="light"] .bg-brand-background\/80 {
-  background-color: rgba(250, 250, 250, 0.88);
+
+/* Subtle Eye-Tracking Focus Ring Pulse on Primary Action Pills */
+@keyframes cta-focus-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.28), 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1), 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
 }
-html[data-theme="light"] .bg-brand-background\/95 {
-  background-color: rgba(250, 250, 250, 0.96);
+
+.cta-focus-ring {
+  animation: cta-focus-ring 3.2s ease-in-out infinite;
 }
-html[data-theme="light"] .text-brand-text {
-  color: #111827;
+
+/* Blinking Cursor for Hero Typing Role Text */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
-html[data-theme="light"] .text-brand-background {
-  color: #FFFFFF;
+
+.typing-cursor {
+  animation: cursor-blink 1s step-end infinite;
 }
-html[data-theme="light"] .text-brand-primary {
-  color: #0284C7;
-}
-html[data-theme="light"] .text-brand-secondary {
-  color: #0891B2;
-}
-html[data-theme="light"] .text-brand-accent {
-  color: #7E22CE;
-}
-html[data-theme="light"] .bg-brand-primary {
-  background-color: #0284C7;
-}
-html[data-theme="light"] .bg-brand-primary\/10,
-html[data-theme="light"] .bg-brand-primary\/15,
-html[data-theme="light"] .bg-brand-primary\/\[0\.04\] {
-  background-color: rgba(2, 132, 199, 0.09);
-}
-html[data-theme="light"] .bg-brand-secondary\/10 {
-  background-color: rgba(8, 145, 178, 0.09);
-}
-html[data-theme="light"] .bg-brand-accent\/10,
-html[data-theme="light"] .bg-brand-accent\/15 {
-  background-color: rgba(126, 34, 206, 0.09);
-}
-html[data-theme="light"] .border-brand-primary\/20,
-html[data-theme="light"] .border-brand-primary\/30,
-html[data-theme="light"] .border-brand-primary\/40,
-html[data-theme="light"] .border-brand-primary\/50,
-html[data-theme="light"] .border-brand-primary\/60 {
-  border-color: rgba(2, 132, 199, 0.35);
-}
-html[data-theme="light"] .border-brand-accent\/30,
-html[data-theme="light"] .border-brand-accent\/40,
-html[data-theme="light"] .border-brand-accent\/60 {
-  border-color: rgba(126, 34, 206, 0.32);
-}
-html[data-theme="light"] .bg-white\/\[0\.015\],
-html[data-theme="light"] .bg-white\/\[0\.02\],
-html[data-theme="light"] .bg-white\/\[0\.03\],
-html[data-theme="light"] .bg-white\/\[0\.04\] {
-  background-color: #FFFFFF;
-}
-html[data-theme="light"] .bg-\[\#08090C\],
-html[data-theme="light"] .bg-\[\#050608\] {
-  background-color: #F4F4F5;
-}
-html[data-theme="light"] .border-white\/\[0\.06\],
-html[data-theme="light"] .border-white\/\[0\.07\],
-html[data-theme="light"] .border-white\/\[0\.08\],
-html[data-theme="light"] .border-white\/10,
-html[data-theme="light"] .border-white\/15,
-html[data-theme="light"] .border-white\/20 {
-  border-color: rgba(17, 24, 39, 0.12);
-}
-html[data-theme="light"] .text-neutral-200 {
-  color: #1F2937;
-}
-html[data-theme="light"] .text-neutral-300 {
-  color: #374151;
-}
-html[data-theme="light"] .text-neutral-400 {
-  color: #4B5563;
-}
-html[data-theme="light"] .text-neutral-500 {
-  color: #6B7280;
-}
-html[data-theme="light"] .text-emerald-300,
-html[data-theme="light"] .text-emerald-400 {
-  color: #047857;
-}
-html[data-theme="light"] .text-rose-300 {
-  color: #BE123C;
-}
-html[data-theme="light"] .text-orange-300 {
-  color: #C2410C;
-}
-html[data-theme="light"] .hover\:text-white:hover {
-  color: #111827;
-}
-html[data-theme="light"] .hover\:text-brand-primary:hover {
-  color: #0284C7;
-}
-html[data-theme="light"] .hover\:border-brand-primary\/50:hover,
-html[data-theme="light"] .hover\:border-brand-primary\/60:hover {
-  border-color: rgba(2, 132, 199, 0.6);
-}
-html[data-theme="light"] .bg-white\/20 {
-  background-color: rgba(17, 24, 39, 0.18);
+
+@media (prefers-reduced-motion: reduce) {
+  .mobbin-marquee-track {
+    animation: none;
+  }
+  .cta-focus-ring {
+    animation: none;
+  }
+  .typing-cursor {
+    animation: none;
+  }
 }

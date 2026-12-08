@@ -131,12 +131,12 @@ export default function EnterpriseArchitectureSvg({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#52525B]">
         <span>Interactive Architecture Blueprint</span>
-        <span className="text-brand-primary">Click nodes to inspect</span>
+        <span className="font-bold text-[#2563EB]">Click nodes to inspect</span>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#050608] p-3 sm:p-4">
+      <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-3 sm:p-4">
         {domainId === "migration" && (
           <svg
             viewBox="0 0 560 196"
@@ -144,7 +144,7 @@ export default function EnterpriseArchitectureSvg({
             role="img"
             aria-label="4-Gate Launch Swimlane architecture diagram"
           >
-            {/* Dedicated Gutter-Only Connectors (z-0 behind opaque nodes) */}
+            {/* Dedicated Gutter-Only Connectors */}
             <g>
               {HORIZONTAL_GUTTERS.map((seg, i) => (
                 <g key={i}>
@@ -153,7 +153,7 @@ export default function EnterpriseArchitectureSvg({
                     y1="96"
                     x2={seg.x2}
                     y2="96"
-                    stroke="var(--svg-line)"
+                    stroke="#E5E7EB"
                     strokeWidth="2"
                   />
                   <motion.line
@@ -161,23 +161,23 @@ export default function EnterpriseArchitectureSvg({
                     y1="96"
                     x2={seg.x2}
                     y2="96"
-                    stroke="var(--svg-primary)"
+                    stroke="#2563EB"
                     strokeWidth="2"
                     strokeDasharray="4 6"
                     animate={{ strokeDashoffset: [20, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
                   />
-                  <circle cx={seg.x2} cy="96" r="2.5" fill="var(--svg-primary)" />
+                  <circle cx={seg.x2} cy="96" r="2.5" fill="#2563EB" />
                 </g>
               ))}
             </g>
 
-            {/* Opaque Node Cards */}
+            {/* Crisp Light Node Cards */}
             {[
-              { id: "sso", x: 16, label: "Identity", sub: "SSO / Roles", color: "var(--svg-primary)" },
-              { id: "uat", x: 154, label: "API / UAT", sub: "Parity Check", color: "var(--svg-secondary)" },
-              { id: "dryrun", x: 292, label: "Dry-Run", sub: "Ops Readiness", color: "var(--svg-accent)" },
-              { id: "cutover", x: 430, label: "Cutover", sub: "& Rollback", color: "var(--svg-emerald)" },
+              { id: "sso", x: 16, label: "Identity", sub: "SSO / Roles", color: "#2563EB" },
+              { id: "uat", x: 154, label: "API / UAT", sub: "Parity Check", color: "#111111" },
+              { id: "dryrun", x: 292, label: "Dry-Run", sub: "Ops Readiness", color: "#2563EB" },
+              { id: "cutover", x: 430, label: "Cutover", sub: "& Rollback", color: "#059669" },
             ].map((gate, idx) => {
               const isSelected = activeNode.id === gate.id;
               return (
@@ -190,7 +190,7 @@ export default function EnterpriseArchitectureSvg({
                     x={gate.x + 57}
                     y="40"
                     textAnchor="middle"
-                    fill="var(--svg-muted)"
+                    fill="#52525B"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -202,20 +202,16 @@ export default function EnterpriseArchitectureSvg({
                     width="114"
                     height="80"
                     rx="12"
-                    fill={
-                      isSelected
-                        ? "var(--svg-node-solid-active)"
-                        : "var(--svg-node-solid-bg)"
-                    }
-                    stroke={isSelected ? gate.color : "var(--svg-node-border)"}
-                    strokeWidth={isSelected ? "1.8" : "1.1"}
+                    fill={isSelected ? "#EFF6FF" : "#FFFFFF"}
+                    stroke={isSelected ? "#2563EB" : "#E5E7EB"}
+                    strokeWidth={isSelected ? "1.8" : "1.2"}
                   />
                   <circle cx={gate.x + 15} cy="74" r="3.5" fill={gate.color} />
                   <text
                     x={gate.x + 57}
                     y="98"
                     textAnchor="middle"
-                    fill="var(--svg-text)"
+                    fill="#111111"
                     fontSize="12.5"
                     fontWeight="700"
                     fontFamily="sans-serif"
@@ -226,7 +222,7 @@ export default function EnterpriseArchitectureSvg({
                     x={gate.x + 57}
                     y="118"
                     textAnchor="middle"
-                    fill="var(--svg-subtext)"
+                    fill="#52525B"
                     fontSize="9.5"
                     fontFamily="monospace"
                   >
@@ -240,7 +236,7 @@ export default function EnterpriseArchitectureSvg({
               x="280"
               y="174"
               textAnchor="middle"
-              fill="var(--svg-muted)"
+              fill="#52525B"
               fontSize="10"
               fontFamily="monospace"
             >
@@ -256,26 +252,26 @@ export default function EnterpriseArchitectureSvg({
             role="img"
             aria-label="Scale Iterate Stop decision tree and 6Es AGES alignment diagram"
           >
-            {/* Dedicated Gutter Connectors between Root (x=180) and Branches (x=304) */}
+            {/* Dedicated Gutter Connectors */}
             <g fill="none">
               <path
                 d="M 180 78 C 236 78, 244 34, 304 34"
-                stroke="var(--svg-line)"
+                stroke="#E5E7EB"
                 strokeWidth="2"
               />
               <motion.path
                 d="M 180 78 C 236 78, 244 34, 304 34"
-                stroke="var(--svg-emerald)"
+                stroke="#059669"
                 strokeWidth="2"
                 strokeDasharray="5 7"
                 animate={{ strokeDashoffset: [24, 0] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
               />
 
-              <path d="M 180 78 L 304 78" stroke="var(--svg-line)" strokeWidth="2" />
+              <path d="M 180 78 L 304 78" stroke="#E5E7EB" strokeWidth="2" />
               <motion.path
                 d="M 180 78 L 304 78"
-                stroke="var(--svg-primary)"
+                stroke="#2563EB"
                 strokeWidth="2"
                 strokeDasharray="5 7"
                 animate={{ strokeDashoffset: [24, 0] }}
@@ -284,31 +280,30 @@ export default function EnterpriseArchitectureSvg({
 
               <path
                 d="M 180 78 C 236 78, 244 122, 304 122"
-                stroke="var(--svg-line)"
+                stroke="#E5E7EB"
                 strokeWidth="2"
               />
               <motion.path
                 d="M 180 78 C 236 78, 244 122, 304 122"
-                stroke="var(--svg-rose)"
+                stroke="#E11D48"
                 strokeWidth="2"
                 strokeDasharray="5 7"
                 animate={{ strokeDashoffset: [24, 0] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
               />
 
-              {/* Vertical Gutter Connector from Root Bottom (y=110) to 6Es Bar Top (y=158) */}
               <line
                 x1="99"
                 y1="110"
                 x2="99"
                 y2="158"
-                stroke="var(--svg-line)"
+                stroke="#D4D4D8"
                 strokeWidth="1.5"
                 strokeDasharray="3 4"
               />
             </g>
 
-            {/* Opaque Root Card */}
+            {/* Root Card */}
             <g onClick={() => setSelectedId("evidence")} className="cursor-pointer">
               <rect
                 x="18"
@@ -316,23 +311,15 @@ export default function EnterpriseArchitectureSvg({
                 width="162"
                 height="64"
                 rx="12"
-                fill={
-                  activeNode.id === "evidence"
-                    ? "var(--svg-node-solid-active)"
-                    : "var(--svg-node-solid-bg)"
-                }
-                stroke={
-                  activeNode.id === "evidence"
-                    ? "var(--svg-primary)"
-                    : "var(--svg-node-border)"
-                }
+                fill={activeNode.id === "evidence" ? "#EFF6FF" : "#FFFFFF"}
+                stroke={activeNode.id === "evidence" ? "#2563EB" : "#E5E7EB"}
                 strokeWidth="1.6"
               />
               <text
                 x="99"
                 y="74"
                 textAnchor="middle"
-                fill="var(--svg-text)"
+                fill="#111111"
                 fontSize="13"
                 fontWeight="700"
               >
@@ -342,19 +329,20 @@ export default function EnterpriseArchitectureSvg({
                 x="99"
                 y="93"
                 textAnchor="middle"
-                fill="var(--svg-primary)"
+                fill="#2563EB"
                 fontSize="10"
                 fontFamily="monospace"
+                fontWeight="700"
               >
                 COHORT GATE
               </text>
             </g>
 
-            {/* Opaque Outcome Branch Cards */}
+            {/* Outcome Branch Cards */}
             {[
-              { id: "scale", y: 16, label: "SCALE", sub: "Approved Rollout", color: "var(--svg-emerald)" },
-              { id: "iterate", y: 60, label: "ITERATE", sub: "Targeted Fix", color: "var(--svg-primary)" },
-              { id: "stop", y: 104, label: "STOP", sub: "Clean Sunset", color: "var(--svg-rose)" },
+              { id: "scale", y: 16, label: "SCALE", sub: "Approved Rollout", color: "#059669" },
+              { id: "iterate", y: 60, label: "ITERATE", sub: "Targeted Fix", color: "#2563EB" },
+              { id: "stop", y: 104, label: "STOP", sub: "Clean Sunset", color: "#E11D48" },
             ].map((branch) => {
               const isSelected = activeNode.id === branch.id;
               return (
@@ -369,19 +357,15 @@ export default function EnterpriseArchitectureSvg({
                     width="238"
                     height="36"
                     rx="10"
-                    fill={
-                      isSelected
-                        ? "var(--svg-node-solid-active)"
-                        : "var(--svg-node-solid-bg)"
-                    }
-                    stroke={isSelected ? branch.color : "var(--svg-node-border)"}
-                    strokeWidth={isSelected ? "1.6" : "1.1"}
+                    fill={isSelected ? "#EFF6FF" : "#FFFFFF"}
+                    stroke={isSelected ? "#2563EB" : "#E5E7EB"}
+                    strokeWidth={isSelected ? "1.6" : "1.2"}
                   />
                   <circle cx="322" cy={branch.y + 18} r="4" fill={branch.color} />
                   <text
                     x="336"
                     y={branch.y + 22}
-                    fill="var(--svg-text)"
+                    fill="#111111"
                     fontSize="11"
                     fontWeight="700"
                     fontFamily="monospace"
@@ -392,7 +376,7 @@ export default function EnterpriseArchitectureSvg({
                     x="526"
                     y={branch.y + 22}
                     textAnchor="end"
-                    fill="var(--svg-subtext)"
+                    fill="#52525B"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -402,7 +386,7 @@ export default function EnterpriseArchitectureSvg({
               );
             })}
 
-            {/* Opaque Bottom 6Es / AGES Node Bar */}
+            {/* Bottom 6Es / AGES Node Bar */}
             <g onClick={() => setSelectedId("ages")} className="cursor-pointer">
               <rect
                 x="18"
@@ -410,23 +394,15 @@ export default function EnterpriseArchitectureSvg({
                 width="524"
                 height="38"
                 rx="10"
-                fill={
-                  activeNode.id === "ages"
-                    ? "var(--svg-node-solid-active)"
-                    : "var(--svg-node-solid-bg)"
-                }
-                stroke={
-                  activeNode.id === "ages"
-                    ? "var(--svg-accent)"
-                    : "var(--svg-node-border)"
-                }
+                fill={activeNode.id === "ages" ? "#EFF6FF" : "#FFFFFF"}
+                stroke={activeNode.id === "ages" ? "#2563EB" : "#E5E7EB"}
                 strokeWidth="1.4"
               />
               <text
                 x="280"
                 y="181"
                 textAnchor="middle"
-                fill="var(--svg-accent)"
+                fill="#2563EB"
                 fontSize="10.5"
                 fontFamily="monospace"
                 fontWeight="700"
@@ -444,7 +420,7 @@ export default function EnterpriseArchitectureSvg({
             role="img"
             aria-label="Event-driven webhook data contract flow diagram"
           >
-            {/* Dedicated Gutter-Only Connectors (z-0 behind opaque nodes) */}
+            {/* Dedicated Gutter-Only Connectors */}
             <g>
               {HORIZONTAL_GUTTERS.map((seg, i) => (
                 <g key={i}>
@@ -453,7 +429,7 @@ export default function EnterpriseArchitectureSvg({
                     y1="94"
                     x2={seg.x2}
                     y2="94"
-                    stroke="var(--svg-line)"
+                    stroke="#E5E7EB"
                     strokeWidth="2"
                   />
                   <motion.line
@@ -461,23 +437,23 @@ export default function EnterpriseArchitectureSvg({
                     y1="94"
                     x2={seg.x2}
                     y2="94"
-                    stroke="var(--svg-accent)"
+                    stroke="#2563EB"
                     strokeWidth="2"
                     strokeDasharray="4 6"
                     animate={{ strokeDashoffset: [20, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
                   />
-                  <circle cx={seg.x2} cy="94" r="2.5" fill="var(--svg-accent)" />
+                  <circle cx={seg.x2} cy="94" r="2.5" fill="#2563EB" />
                 </g>
               ))}
             </g>
 
-            {/* Opaque Node Cards */}
+            {/* Crisp Light Node Cards */}
             {[
-              { id: "lms", x: 16, label: "LMS Event", sub: "Webhook JSON", color: "var(--svg-primary)" },
-              { id: "gate", x: 154, label: "Privacy Gate", sub: "Schema / PII", color: "var(--svg-accent)" },
-              { id: "sim", x: 292, label: "Sim Engine", sub: "Rubric Score", color: "var(--svg-secondary)" },
-              { id: "store", x: 430, label: "BI Store", sub: "Audit Tables", color: "var(--svg-emerald)" },
+              { id: "lms", x: 16, label: "LMS Event", sub: "Webhook JSON", color: "#2563EB" },
+              { id: "gate", x: 154, label: "Privacy Gate", sub: "Schema / PII", color: "#111111" },
+              { id: "sim", x: 292, label: "Sim Engine", sub: "Rubric Score", color: "#2563EB" },
+              { id: "store", x: 430, label: "BI Store", sub: "Audit Tables", color: "#059669" },
             ].map((node) => {
               const isSelected = activeNode.id === node.id;
               return (
@@ -492,20 +468,16 @@ export default function EnterpriseArchitectureSvg({
                     width="114"
                     height="80"
                     rx="12"
-                    fill={
-                      isSelected
-                        ? "var(--svg-node-solid-active)"
-                        : "var(--svg-node-solid-bg)"
-                    }
-                    stroke={isSelected ? node.color : "var(--svg-node-border)"}
-                    strokeWidth={isSelected ? "1.8" : "1.1"}
+                    fill={isSelected ? "#EFF6FF" : "#FFFFFF"}
+                    stroke={isSelected ? "#2563EB" : "#E5E7EB"}
+                    strokeWidth={isSelected ? "1.8" : "1.2"}
                   />
                   <circle cx={node.x + 15} cy="72" r="3.5" fill={node.color} />
                   <text
                     x={node.x + 57}
                     y="96"
                     textAnchor="middle"
-                    fill="var(--svg-text)"
+                    fill="#111111"
                     fontSize="12.5"
                     fontWeight="700"
                   >
@@ -515,7 +487,7 @@ export default function EnterpriseArchitectureSvg({
                     x={node.x + 57}
                     y="116"
                     textAnchor="middle"
-                    fill="var(--svg-subtext)"
+                    fill="#52525B"
                     fontSize="9.5"
                     fontFamily="monospace"
                   >
@@ -529,7 +501,7 @@ export default function EnterpriseArchitectureSvg({
               x="280"
               y="172"
               textAnchor="middle"
-              fill="var(--svg-muted)"
+              fill="#52525B"
               fontSize="10"
               fontFamily="monospace"
             >
@@ -540,16 +512,16 @@ export default function EnterpriseArchitectureSvg({
       </div>
 
       {/* Concise Selected Node Popover Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 shadow-mobbin">
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-mono text-xs font-bold text-brand-primary">
+          <span className="font-mono text-xs font-bold text-[#111111]">
             {activeNode.title}
           </span>
-          <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-neutral-400">
+          <span className="rounded-full bg-[#EFF6FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2563EB]">
             {activeNode.tag}
           </span>
         </div>
-        <p className="text-xs text-neutral-400">{activeNode.detail}</p>
+        <p className="text-xs text-[#52525B]">{activeNode.detail}</p>
       </div>
     </div>
   );

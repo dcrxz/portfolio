@@ -38,20 +38,20 @@ export default function ResumePreviewModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#111111]/40 p-4 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
       <div
-        className="flex h-[86vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-brand-background shadow-2xl"
+        className="flex h-[86vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#FFFFFF] px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <FileText className="h-4 w-4 text-brand-primary" />
+            <FileText className="h-4 w-4 text-[#2563EB]" />
             <h2
               id="resume-modal-title"
-              className="font-mono text-xs sm:text-sm font-bold text-brand-text"
+              className="font-mono text-xs sm:text-sm font-bold text-[#111111]"
             >
               Darwin Ernest Cruz — Resume (DEC 2026)
             </h2>
@@ -61,7 +61,7 @@ export default function ResumePreviewModal({
             <a
               href={RESUME_HREF}
               download={RESUME_FILENAME}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-brand-primary/50 bg-brand-primary/15 px-3 py-1.5 font-mono text-xs font-bold text-brand-primary hover:bg-brand-primary hover:text-brand-background transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-mono text-xs font-bold text-[#FFFFFF] hover:bg-[#2563EB] transition"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Download PDF</span>
@@ -71,7 +71,7 @@ export default function ResumePreviewModal({
               href={RESUME_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-neutral-300 hover:border-brand-primary/50 hover:text-brand-primary transition"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 py-1.5 font-mono text-xs font-bold text-[#111111] hover:border-[#111111] transition"
             >
               <span>Open in New Tab</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export default function ResumePreviewModal({
               type="button"
               onClick={onClose}
               aria-label="Close resume preview"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-neutral-300 hover:border-brand-primary/50 hover:text-brand-primary transition"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FFFFFF] text-[#52525B] hover:border-[#111111] hover:text-[#111111] transition"
             >
               <X className="h-4 w-4" />
             </button>
@@ -89,7 +89,7 @@ export default function ResumePreviewModal({
         </div>
 
         {/* Embedded PDF Preview */}
-        <div className="relative flex-1 bg-neutral-900">
+        <div className="relative flex-1 bg-[#F8F9FA]">
           <iframe
             src={RESUME_HREF}
             title="Darwin Ernest Cruz Resume Preview"

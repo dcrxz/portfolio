@@ -36,9 +36,9 @@ export default function HeroSpotlight({ children }: HeroSpotlightProps) {
           "--spot-y": "35%",
         } as React.CSSProperties
       }
-      className="relative overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.015] px-6 py-12 sm:px-10 sm:py-16"
+      className="relative overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] px-6 py-12 sm:px-12 sm:py-16 shadow-mobbin"
     >
-      {/* Subtle 1px Architectural Grid */}
+      {/* Subtle 1px Editorial Gallery Grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -53,13 +53,13 @@ export default function HeroSpotlight({ children }: HeroSpotlightProps) {
         }}
       />
 
-      {/* Mouse-Tracking Radial Spotlight (Static Centered Fallback on Touch) */}
+      {/* Soft Cobalt Radial Spotlight on Light Canvas */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           background:
-            "radial-gradient(460px circle at var(--spot-x) var(--spot-y), var(--hero-spot), var(--hero-spot-mid) 45%, transparent 75%)",
+            "radial-gradient(520px circle at var(--spot-x) var(--spot-y), var(--hero-spot), var(--hero-spot-mid) 45%, transparent 75%)",
         }}
       />
 
